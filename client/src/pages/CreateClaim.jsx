@@ -19,13 +19,20 @@ function CreateClaim() {
   });
 
   const onSubmit = (data) => {
+    fetch("http://localhost:5212/claim", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
     console.log("Form submitted: ", data);
   };
 
   return (
-    <div>
-      <h1 className="text-2xl">Enter incident details</h1>
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2 bg-zinc-800 w-fit">
+    <div className="flex flex-col items-center gap-4 p-8">
+      <h1 className="text-2xl text-primary font-semibold">Enter incident details</h1>
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2 bg-accent w-fit p-4 border-1 border-accent2/50 shadow-lg [&_label]:font-medium [&_label]:text-lg  [&_input]:">
         <label>First Name</label>
         <input {...register("firstName")} />
         {errors.firstName && <p className="text-red-500">{errors.firstName.message}</p>}
@@ -42,7 +49,9 @@ function CreateClaim() {
         <input {...register("datetime")} type="datetime-local" />
         {errors.datetime && <p className="text-red-500">{errors.datetime.message}</p>}
 
-        <button type="submit">Submit</button>
+        <button type="submit" className="button w-full! mt-4">
+          Submit
+        </button>
       </form>
     </div>
   );

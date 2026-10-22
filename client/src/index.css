@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+@theme {
+  --color-primary: var(--primary-color);
+  --color-page-text: var(--text-color);
+  --color-page-bg: var(--bg-color);
+  --color-secondary: var(--secondary-color);
+  --color-accent: var(--accent-color);
+  --color-accent2: var(--accent-color2);
+}
+
+:root {
+  --bg-color: #ffffff;
+  --text-color: #12100e;
+  --primary-color: #33658a;
+  --secondary-color: #8ac4ff;
+  --accent-color: #d6d6b1;
+  --accent-color2: #878472;
+}
+
+.button {
+  @apply bg-accent2 text-page-bg p-2 font-bold uppercase tracking-widest w-fit;
+}
