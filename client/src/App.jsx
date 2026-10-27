@@ -3,6 +3,7 @@ import Home from "./pages/Home";
 import {Routes, Route} from "react-router";
 import CreateClaim from "./pages/CreateClaim";
 import MainLayout from "./layouts/MainLayout";
+import ClaimDetails from "./pages/ClaimDetails";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/createclaim" element={<CreateClaim />} />
+          <Route path="/claimdetails" element={<ClaimDetails />} />
         </Route>
       </Routes>
     </main>
