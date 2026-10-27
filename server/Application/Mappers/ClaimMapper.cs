@@ -7,11 +7,10 @@ static class ClaimMapper
     public static Claim ToEntity(CreateClaimDto claimDto)
     {
         return new Claim(
-            1,
             claimDto.firstName,
             claimDto.lastName,
             claimDto.email,
-            claimDto.occuredAt
+            claimDto.occurredAt
         );
     }
 }

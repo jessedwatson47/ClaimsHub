@@ -6,7 +6,7 @@ const claimSchema = z.object({
   firstName: z.string(),
   lastName: z.string(),
   email: z.string().email("Invalid email address"),
-  datetime: z.coerce.date(),
+  occurredAt: z.coerce.date(),
 });
 
 function CreateClaim() {
@@ -46,8 +46,8 @@ function CreateClaim() {
         {errors.email && <p className="text-red-500">{errors.email.message}</p>}
 
         <label>Date & Time</label>
-        <input {...register("datetime")} type="datetime-local" />
-        {errors.datetime && <p className="text-red-500">{errors.datetime.message}</p>}
+        <input {...register("occurredAt")} type="datetime-local" />
+        {errors.occurredAt && <p className="text-red-500">{errors.occurredAt.message}</p>}
 
         <button type="submit" className="button w-full! mt-4">
           Submit

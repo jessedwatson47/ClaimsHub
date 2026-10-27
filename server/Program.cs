@@ -1,12 +1,18 @@
 using Microsoft.EntityFrameworkCore;
+using server.Repositories;
+using server.Interfaces;
+using server.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
 
 // Add services to the container.
 // Register DbContext
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(connectionString));
+
+// Enable dev CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(name: "allowDev",
@@ -15,8 +21,9 @@ builder.Services.AddCors(options =>
                         policy.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod();
                     });
 });
+builder.Services.AddScoped<IClaimsRepository, ClaimsRepository>();
+builder.Services.AddScoped<IClaimsService, ClaimsService>();
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 

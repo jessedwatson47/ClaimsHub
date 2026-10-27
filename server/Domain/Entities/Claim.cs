@@ -9,9 +9,8 @@ public class Claim
     public DateTime? ModifiedAt {get; set; }
     public DateTime CreatedAt {get; set; }
 
-    public Claim(int claimId, string firstName, string lastName, string email, DateTime occurredAt)
+    public Claim(string firstName, string lastName, string email, DateTime occurredAt)
     {
-        ClaimId = claimId;
         FirstName = firstName;
         LastName = lastName;
         Email = email;
