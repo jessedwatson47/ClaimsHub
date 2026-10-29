@@ -23,6 +23,8 @@ builder.Services.AddCors(options =>
 });
 builder.Services.AddScoped<IClaimsRepository, ClaimsRepository>();
 builder.Services.AddScoped<IClaimsService, ClaimsService>();
+builder.Services.AddScoped<IPoliciesRepository, PoliciesRepository>();
+builder.Services.AddScoped<IPoliciesService, PolicyService>();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 

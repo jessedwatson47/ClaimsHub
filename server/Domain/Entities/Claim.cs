@@ -8,8 +8,13 @@ public class Claim
     public DateTime OccurredAt {get; set; }
     public DateTime? ModifiedAt {get; set; }
     public DateTime CreatedAt {get; set; }
+    public decimal BilledAmount {get; set;}
+    public decimal AllowedAmount {get; set;}
 
-    public Claim(string firstName, string lastName, string email, DateTime occurredAt)
+    public Policy Policy {get; set;} = null!;
+    public int PolicyId {get; set;}
+
+    public Claim(string firstName, string lastName, string email, DateTime occurredAt, int policyId)
     {
         FirstName = firstName;
         LastName = lastName;
@@ -17,5 +22,6 @@ public class Claim
         OccurredAt = occurredAt;
         CreatedAt = DateTime.UtcNow;
         ModifiedAt = null;
+        PolicyId = policyId;
     }
 }
