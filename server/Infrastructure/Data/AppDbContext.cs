@@ -38,6 +38,27 @@ public class AppDbContext : DbContext
             .WithOne(c => c.Policy)
             .HasForeignKey(c => c.PolicyId)
             .IsRequired();
+
+
+        modelBuilder.Entity<Scenario>()
+            .HasOne(s => s.Policy)
+            .WithMany()
+            .HasForeignKey(s => s.PolicyId);   
+
+        // Precision
+        modelBuilder.Entity<Claim>().Property(c => c.BilledAmount).HasPrecision(18, 2);
+        modelBuilder.Entity<Claim>().Property(c => c.AllowedAmount).HasPrecision(18, 2);
+
+        modelBuilder.Entity<Policy>().Property(p => p.CoinsuranceRate).HasPrecision(5,4);
+        modelBuilder.Entity<Policy>().Property(p => p.AnnualDeductible).HasPrecision(18, 2);
+        modelBuilder.Entity<Policy>().Property(p => p.AnnualOutOfPocketMaximum).HasPrecision(18, 2);
+        
+        modelBuilder.Entity<Scenario>().Property(s => s.BilledAmount).HasPrecision(18, 2);
+        modelBuilder.Entity<Scenario>().Property(s => s.AllowedAmount).HasPrecision(18, 2);
+        modelBuilder.Entity<Scenario>().Property(s => s.DeductibleMet).HasPrecision(18, 2);
+        modelBuilder.Entity<Scenario>().Property(s => s.OutOfPocketSpent).HasPrecision(18, 2);
+        
+
     }
 
     

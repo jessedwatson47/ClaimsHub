@@ -17,3 +17,5 @@ public class Result<T>
         ErrorMessage = errorMessage;
     }
 }
+
+public record AdjudicationResult(decimal MemberPayment, decimal InsurerPayment, decimal AppliedToDeductible, decimal MemberCoinsurance);

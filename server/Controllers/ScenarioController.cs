@@ -5,6 +5,7 @@ using server.Services;
 using server.Entities;
 using server.Interfaces;
 using Microsoft.AspNetCore.Http.HttpResults;
+using server.Result;
 
 namespace server.Controllers;
 
@@ -13,10 +14,12 @@ namespace server.Controllers;
 public class ScenarioController : ControllerBase
 {
     private readonly IScenariosService _scenarioService;
+    private readonly IAdjudicationService _adjudicationService;
 
-    public ScenarioController(IScenariosService scenarioService)
+    public ScenarioController(IScenariosService scenarioService, IAdjudicationService adjudicationService)
     {
         _scenarioService = scenarioService;
+        _adjudicationService = adjudicationService;
     }
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
@@ -30,11 +33,10 @@ public class ScenarioController : ControllerBase
         return Ok(scenario);
     }
 
-   [HttpGet("all", Name = "GetAll")]
-    public async Task<ActionResult<IEnumerable<Scenario>>> GetAll()
+   [HttpGet("all", Name = "GetAllScenarioSummaries")]
+    public async Task<ActionResult<IEnumerable<ScenarioSummaryDto>>> GetAll()
     {
-        
-       
+    
         var scenarios = await _scenarioService.GetAll();
 
         if (scenarios == null)
@@ -44,5 +46,21 @@ public class ScenarioController : ControllerBase
 
         return Ok(scenarios);
 
+    }
+
+     [HttpGet("{id}/eob", Name = "GetEobForScenarioId")]
+    public async Task<ActionResult<AdjudicationResult>> GetEobById(int id)
+    {
+    
+        var scenario = await _scenarioService.GetById(id);
+
+        if (scenario == null)
+        {
+            return StatusCode(404, "No scenario exists.");
+        }
+
+        var eob = await _adjudicationService.Calculate(scenario);
+
+        return Ok(eob);
     }
 }

@@ -1,25 +1,45 @@
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {z} from "zod";
+import {useState, useEffect} from "react";
+import PolicyCard from "../components/PolicyCard/PolicyCard";
+const dbUrl = import.meta.env.VITE_API_URL;
 
 const claimSchema = z.object({
   firstName: z.string(),
   lastName: z.string(),
   email: z.string().email("Invalid email address"),
   occurredAt: z.coerce.date(),
+  policyId: z.coerce.number(),
 });
 
 function CreateClaim() {
+  const [policyData, setPolicyData] = useState(null);
+  console.log(policyData);
+  useEffect(() => {
+    const fetchPolicyData = async () => {
+      try {
+        var res = await fetch(`${dbUrl}/policy/all`);
+        var data = await res.json();
+        console.log(data);
+        setPolicyData(data);
+      } catch (e) {
+        console.error(e);
+      }
+    };
+    fetchPolicyData();
+  }, []);
+
   const {
     register,
     handleSubmit,
-    formState: {errors},
+    formState: {errors, isSubmitting},
   } = useForm({
     resolver: zodResolver(claimSchema),
   });
 
-  const onSubmit = (data) => {
-    fetch("http://localhost:5212/claim", {
+  const onSubmit = async (data) => {
+    await fetch(`${dbUrl}/claim`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -32,7 +52,7 @@ function CreateClaim() {
   return (
     <div className="flex flex-col items-center gap-4 p-8">
       <h1 className="text-2xl text-primary font-semibold">Enter incident details</h1>
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2 bg-accent w-fit p-4 border-1 border-accent2/50 shadow-lg [&_label]:font-medium [&_label]:text-lg  [&_input]:">
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2 bg-accent w-fit p-4 border border-accent2/50 shadow-lg [&_label]:font-medium [&_label]:text-lg  [&_input]:">
         <label>First Name</label>
         <input {...register("firstName")} />
         {errors.firstName && <p className="text-red-500">{errors.firstName.message}</p>}
@@ -49,7 +69,10 @@ function CreateClaim() {
         <input {...register("occurredAt")} type="datetime-local" />
         {errors.occurredAt && <p className="text-red-500">{errors.occurredAt.message}</p>}
 
-        <button type="submit" className="button w-full! mt-4">
+        <label>Policy</label>
+        {policyData == null ? "Loading Policy Data..." : policyData.map((p) => <PolicyCard key={p.policyId} policy={p} registration={register("policyId")} />)}
+        {errors.policyId && <p className="text-red-500">{errors.policyId.message}</p>}
+        <button type="submit" className="button w-full! mt-4 cursor-pointer disabled:bg-red-500" disabled={isSubmitting}>
           Submit
         </button>
       </form>

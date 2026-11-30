@@ -7,7 +7,6 @@ public class Policy
     public DateTime StartedAt {get; set;}
     public DateTime EndsAt {get; set;}
     public decimal AnnualDeductible {get; set;}
-    public decimal DeductibleMet {get; set; } 
     public decimal AnnualOutOfPocketMaximum {get; set;}
     public decimal CoinsuranceRate {get; set;}
 

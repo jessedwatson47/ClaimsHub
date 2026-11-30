@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using server.Repositories;
 using server.Interfaces;
 using server.Services;
+using server.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -21,10 +22,20 @@ builder.Services.AddCors(options =>
                         policy.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod();
                     });
 });
+
+// DI
+
 builder.Services.AddScoped<IClaimsRepository, ClaimsRepository>();
 builder.Services.AddScoped<IClaimsService, ClaimsService>();
+
 builder.Services.AddScoped<IPoliciesRepository, PoliciesRepository>();
 builder.Services.AddScoped<IPoliciesService, PolicyService>();
+
+builder.Services.AddScoped<IScenariosRepository, ScenarioRepository>();
+builder.Services.AddScoped<IScenariosService, ScenarioService>();
+
+builder.Services.AddScoped<IAdjudicationService, AdjudicationService>();
+
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 

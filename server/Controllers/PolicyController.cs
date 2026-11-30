@@ -30,7 +30,7 @@ public class PolicyController : ControllerBase
         return Ok(claim);
     }
 
-    [HttpGet("all", Name = "GetAll")]
+    [HttpGet("all", Name = "GetAllPolicies")]
     public async Task<ActionResult<IEnumerable<Policy>>> GetAll()
     {
         

@@ -30,9 +30,11 @@ namespace server.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ClaimId"));
 
                     b.Property<decimal>("AllowedAmount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("BilledAmount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<DateTime>("CreatedAt")
@@ -75,16 +77,16 @@ namespace server.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PolicyId"));
 
                     b.Property<decimal>("AnnualDeductible")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("AnnualOutOfPocketMaximum")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("CoinsuranceRate")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<decimal>("DeductibleMet")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(5, 4)
+                        .HasColumnType("decimal(5,4)");
 
                     b.Property<DateTime>("EndsAt")
                         .HasColumnType("datetime2");
@@ -107,7 +109,6 @@ namespace server.Migrations
                             AnnualDeductible = 2250m,
                             AnnualOutOfPocketMaximum = 5000m,
                             CoinsuranceRate = 0.00m,
-                            DeductibleMet = 0m,
                             EndsAt = new DateTime(2027, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             PolicyNumber = "A101",
                             StartedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -118,7 +119,6 @@ namespace server.Migrations
                             AnnualDeductible = 1000m,
                             AnnualOutOfPocketMaximum = 4000m,
                             CoinsuranceRate = 0.10m,
-                            DeductibleMet = 0m,
                             EndsAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             PolicyNumber = "B202",
                             StartedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -134,12 +134,15 @@ namespace server.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ScenarioId"));
 
                     b.Property<decimal>("AllowedAmount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("BilledAmount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("DeductibleMet")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Email")
@@ -158,6 +161,7 @@ namespace server.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("OutOfPocketSpent")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("PolicyId")
