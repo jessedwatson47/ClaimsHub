@@ -14,7 +14,9 @@ static class ScenarioMapper
             scenario.Policy.AnnualDeductible,
             scenario.DeductibleMet,
             scenario.BilledAmount,
-            scenario.AllowedAmount
+            scenario.AllowedAmount,
+            scenario.Policy.AnnualOutOfPocketMaximum,
+            scenario.OutOfPocketSpent
         );
     }
 }

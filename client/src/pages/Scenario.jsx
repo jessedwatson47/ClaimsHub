@@ -37,53 +37,63 @@ function Scenario() {
   };
   console.log(scenarioData);
   return (
-    <div className="p-8 flex flex-col gap-8">
+    <div className="p-4 flex flex-col gap-8">
       {scenarioData == null ? (
         "Loading..."
       ) : (
         <>
           {/* Scenario information */}
           <div>
-            <h1 className="font-bold text-lg">
-              Scenario: <span className="font-normal">{scenarioData.scenarioTitle}</span>
-            </h1>
+            <h1 className="font-bold text-lg">{scenarioData.scenarioTitle}</h1>
             <h2 className="text-page-text/75">{scenarioData.scenarioDescription}</h2>
           </div>
 
-          <article className="flex flex-col gap-1 bg-zinc-800/5 rounded-lg p-4">
-            {/* User information */}
-            <div className="flex justify-between text-xs">
-              <p>
+          <article className="flex flex-col gap-1 border border-zinc-300 rounded-lg p-4">
+            {/* User information & Date */}
+            <div className="flex flex-col justify-between">
+              <p className="text-2xl font-bold">
                 {scenarioData.firstName} {scenarioData.lastName}
               </p>
               <p>{scenarioData.email}</p>
+              <p>
+                <span className="font-bold">Service date:</span> {new Date(scenarioData.occurredAt).toLocaleDateString("en-US", {dateStyle: "medium"})}
+              </p>
             </div>
-
+            {/* Separator */}
+            <div className="w-full h-[0.5px] bg-zinc-300 mt-2 mb-2"></div>
             {/* Claim information */}
-            <div>
-              <p>
-                <span className="font-semibold">Occurred:</span> {new Date(scenarioData.occurredAt).toLocaleString()}
+            <div className="flex justify-between">
+              <p className="text-left flex items-start flex-col">
+                Billed amount <span className="font-bold text-3xl">${scenarioData.billedAmount.toLocaleString()}</span>
               </p>
-              <p>
-                <span className="font-semibold">Billed:</span> ${scenarioData.billedAmount}
+              <p className="text-right flex items-start flex-col">
+                Allowed amount <span className="font-bold text-3xl">${scenarioData.allowedAmount.toLocaleString()}</span>
               </p>
-              <p>
-                <span className="font-semibold">Allowed:</span> ${scenarioData.allowedAmount}
-              </p>
-              <div className="flex gap-1">
-                <p className="font-semibold">Deductible:</p>
-                <div className="w-32 h-fit bg-accent text-center rounded-lg border border-accent2 relative overflow-hidden">
-                  <div className="absolute bottom-0 left-0 bg-green-500 h-full" style={{width: `${Math.min(100, Math.max(0, (scenarioData.deductibleMet / scenarioData.policy.annualDeductible) * 100))}%`}}>
-                    {""}
-                  </div>
-                  <p className="relative z-5">
-                    ${scenarioData.deductibleMet} / ${scenarioData.policy.annualDeductible}
+            </div>
+            {/* Separator */}
+            <div className="w-full h-[0.5px] bg-zinc-300 mt-2 mb-2"></div>
+            <div className="flex flex-col gap-2">
+              <h3 className="font-bold text-xl">Before this claim</h3>
+              <div className="flex flex-col gap-1">
+                <div className="flex justify-between">
+                  <p>Deductible</p>
+                  <p>
+                    ${scenarioData.deductibleMet.toLocaleString()} / ${scenarioData.policy.annualDeductible.toLocaleString()}
                   </p>
                 </div>
+                <progress aria-label="Deductible met" value={scenarioData.deductibleMet} max={scenarioData.policy.annualDeductible} className="benefit-bar block h-2 w-full text-green-500" />
               </div>
-              <p>
-                Out of Pocket Maximum: ${scenarioData.outOfPocketSpent} / ${scenarioData.policy.annualOutOfPocketMaximum}
-              </p>
+              <div className="flex flex-col gap-1">
+                <div className="flex justify-between">
+                  <p>Out of Pocket Maximum</p>
+                  <p>
+                    ${scenarioData.outOfPocketSpent.toLocaleString()} / ${scenarioData.policy.annualOutOfPocketMaximum.toLocaleString()}
+                  </p>
+                </div>
+                <progress aria-label="Out-of-pocket spending" value={scenarioData.outOfPocketSpent} max={scenarioData.policy.annualOutOfPocketMaximum} className="benefit-bar block h-2 w-full text-blue-400" />
+              </div>
+              {/* Remaining before OOP max reached */}
+              <div className="bg-green-500/20 w-fit px-2 py-1 font-bold text-green-800 rounded-lg mt-2">${(scenarioData.policy.annualOutOfPocketMaximum - scenarioData.outOfPocketSpent).toLocaleString()} remaining</div>
             </div>
 
             {/* Adjudication Button */}
@@ -94,7 +104,7 @@ function Scenario() {
             </button>
           )}
           {/* EOB */}
-          <article>{eobData != null && <ExplanationOfBenefits eobData={eobData} />}</article>
+          <article>{eobData != null && <ExplanationOfBenefits eobData={eobData} scenarioData={scenarioData} />}</article>
         </>
       )}
     </div>

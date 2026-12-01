@@ -21,3 +21,22 @@
 .button {
   @apply bg-accent2 text-page-bg p-2 font-bold uppercase tracking-widest w-fit;
 }
+.benefit-bar {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e5e7eb;
+}
+
+.benefit-bar::-webkit-progress-bar {
+  background: #e5e7eb;
+}
+
+.benefit-bar::-webkit-progress-value {
+  background: currentColor;
+}
+
+.benefit-bar::-moz-progress-bar {
+  background: currentColor;
+}

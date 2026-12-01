@@ -10,7 +10,9 @@ public record ScenarioSummaryDto(
     decimal AnnualDeductible,
     decimal DeductibleMet,
     decimal BilledAmount,
-    decimal AllowedAmount
+    decimal AllowedAmount,
+    decimal AnnualOutOfPocketMaximum,
+    decimal OutOfPocketSpent
 );
 
 public record ScenarioDto

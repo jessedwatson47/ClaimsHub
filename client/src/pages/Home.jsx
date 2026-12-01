@@ -19,9 +19,9 @@ function Home() {
     fetchScenarioData();
   }, []);
   return (
-    <section className="flex flex-col items-center gap-2 p-8">
-      <h1 className="text-4xl font-semibold">ClaimsHub</h1>
-      <h2>Choose a scenario below to demonstrate the insurance logic</h2>
+    <section className="flex flex-col gap-2 p-2">
+      <h1 className="text-4xl font-semibold">Choose a scenario</h1>
+      <h2>Explore how the same plan can split costs differently.</h2>
       {scenarioData == null
         ? "Loading..."
         : scenarioData.map((s) => (
