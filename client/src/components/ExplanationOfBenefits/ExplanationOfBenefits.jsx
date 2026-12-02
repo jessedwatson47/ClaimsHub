@@ -1,7 +1,23 @@
 import {Checkmark16Regular} from "@fluentui/react-icons";
 import {Info24Regular} from "@fluentui/react-icons";
 import {ArrowDownload16Regular} from "@fluentui/react-icons";
+import {useParams} from "react-router";
+const dbUrl = import.meta.env.VITE_API_URL;
+
 function ExplanationOfBenefits({eobData, scenarioData}) {
+  const params = useParams();
+  const downloadPdf = async () => {
+    try {
+      var res = await fetch(`${dbUrl}/scenario/${params.scenarioId}/eob/pdf`);
+      var data = await res.blob();
+      var pdf = new Blob([data], {type: "application/pdf"});
+      const fileUrl = URL.createObjectURL(pdf);
+      window.open(fileUrl, "_blank");
+      setTimeout(() => URL.revokeObjectURL(fileUrl), 10000);
+    } catch (e) {
+      console.error(e);
+    }
+  };
   return (
     <div className="flex flex-col gap-1 bg-zinc-800/5 rounded-lg p-4 border border-zinc-300">
       <div>
@@ -70,7 +86,7 @@ function ExplanationOfBenefits({eobData, scenarioData}) {
 
       {/* Buttons */}
       <div className="flex justify-between gap-4 mt-4">
-        <button className="bg-secondary py-2 px-6 font-semibold text-sm rounded-lg flex-1 flex gap-1 justify-between whitespace-nowrap items-center">
+        <button onClick={() => downloadPdf()} className="bg-secondary py-2 px-6 font-semibold text-sm rounded-lg flex-1 flex gap-1 justify-between whitespace-nowrap items-center">
           <ArrowDownload16Regular aria-label="Arrow Download" className="shrink-0" />
           Download PDF
         </button>

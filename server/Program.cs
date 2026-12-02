@@ -3,10 +3,12 @@ using server.Repositories;
 using server.Interfaces;
 using server.Services;
 using server.Entities;
+using QuestPDF.Infrastructure;
+using server.Sevices;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-
+QuestPDF.Settings.License = LicenseType.Evaluation;
 
 // Add services to the container.
 // Register DbContext
@@ -35,6 +37,7 @@ builder.Services.AddScoped<IScenariosRepository, ScenarioRepository>();
 builder.Services.AddScoped<IScenariosService, ScenarioService>();
 
 builder.Services.AddScoped<IAdjudicationService, AdjudicationService>();
+builder.Services.AddScoped<IEobDocumentService, EobDocumentService>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();

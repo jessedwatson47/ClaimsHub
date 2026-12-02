@@ -18,4 +18,4 @@ public class Result<T>
     }
 }
 
-public record AdjudicationResult(decimal MemberPayment, decimal InsurerPayment, decimal AppliedToDeductible, decimal MemberCoinsurance);
+public record AdjudicationResult(decimal MemberPayment, decimal InsurerPayment, decimal AppliedToDeductible, decimal MemberCoinsurance, decimal OutOfPocketSpent, string Summary);

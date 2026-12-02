@@ -1,8 +1,8 @@
 
 using server.Interfaces;
 using server.Result;
-
-namespace server.Entities;
+using server.Entities;
+namespace server.Services;
 public class AdjudicationService : IAdjudicationService
 {
     public async Task<AdjudicationResult?> Calculate(Scenario s)
@@ -15,11 +15,37 @@ public class AdjudicationService : IAdjudicationService
         var remainingOutOfPocket = Math.Max(0, s.Policy.AnnualOutOfPocketMaximum - s.OutOfPocketSpent);
         var memberBilledAmount = Math.Min(appliedToDeductible + memberCoinsurance, remainingOutOfPocket); // Total the member is billed.
         var insurerPayment = s.AllowedAmount - memberBilledAmount; // Total the insurer pays.
-        var finalDeductible = Math.Min(appliedToDeductible, memberBilledAmount);
-        var finalCoinsurance = memberBilledAmount - finalDeductible;
+        // Final values
+        var deductibleApplied = Math.Min(appliedToDeductible, memberBilledAmount);
+        var finalCoinsurance = memberBilledAmount - deductibleApplied;
+        var finalOutOfPocket = s.OutOfPocketSpent + memberBilledAmount;
+        var summary = GenerateSummary(finalOutOfPocket, s.Policy.AnnualOutOfPocketMaximum, remainingDeductible, deductibleApplied, s.Policy.AnnualDeductible); 
+        return new AdjudicationResult(memberBilledAmount, insurerPayment, deductibleApplied, finalCoinsurance, finalOutOfPocket, summary);
 
-        return new AdjudicationResult(memberBilledAmount, insurerPayment, finalDeductible, finalCoinsurance);
+    }
 
+    private string GenerateSummary(decimal finalOutOfPocket, decimal annualOutOfPocketMaximum, decimal remainingDeductible, decimal deductibleApplied, decimal annualDeductible)
+    {
+        if (finalOutOfPocket >= annualOutOfPocketMaximum)
+        {
+            return "Plan covers remaining eligible costs";
+        }
+        else if ((remainingDeductible + deductibleApplied) < annualDeductible)
+        {
+            return "Member pays towards deductible";
+        }
+        else if ((remainingDeductible + deductibleApplied) == annualDeductible)
+        {
+            if (remainingDeductible < annualDeductible)
+            {
+                return "Member pays towards deductible, hits limit and coinsurance rate applies where applicable.";
+            }
+            else
+            {
+                return "Coinsurance applies where applicable.";
+            }
+        }
+        return "For more information on your claim, contact us!";
     }
     
 }

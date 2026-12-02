@@ -15,11 +15,13 @@ public class ScenarioController : ControllerBase
 {
     private readonly IScenariosService _scenarioService;
     private readonly IAdjudicationService _adjudicationService;
+    private readonly IEobDocumentService _eobDocumentService;
 
-    public ScenarioController(IScenariosService scenarioService, IAdjudicationService adjudicationService)
+    public ScenarioController(IScenariosService scenarioService, IAdjudicationService adjudicationService, IEobDocumentService eobDocumentService)
     {
         _scenarioService = scenarioService;
         _adjudicationService = adjudicationService;
+        _eobDocumentService = eobDocumentService;
     }
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
@@ -62,5 +64,23 @@ public class ScenarioController : ControllerBase
         var eob = await _adjudicationService.Calculate(scenario);
 
         return Ok(eob);
+    }
+
+    [HttpGet("{id}/eob/pdf", Name = "GetEobPdfForScenarioId")]
+    public async Task<IActionResult> GetEobPdfById(int id)
+    {
+        var scenario = await _scenarioService.GetById(id);
+
+        if (scenario == null)
+        {
+            return StatusCode(404, "No scenario exists.");
+        }
+
+        var eob = await _adjudicationService.Calculate(scenario);
+        if (eob == null) return StatusCode(503, "Adjudication failed.");
+
+        var pdf = _eobDocumentService.GenerateEobPdf(eob, scenario);
+
+        return File(pdf, "application/pdf", "eob.pdf");
     }
 }
