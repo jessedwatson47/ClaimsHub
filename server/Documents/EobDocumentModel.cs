@@ -1,10 +1,12 @@
+using server.Result;
+
 public class EobModel
 {
     public string EobId { get; set; } = string.Empty;
     public DateTime DocumentDate { get; set; }
     public DateTime ServiceDate { get; set; }
     public Member Member { get; set; } = new Member();
-    public string Status { get; set; } = string.Empty;
+    public AdjudicationOutcome Outcome { get; set; }
     public decimal BilledAmount { get; set; }
     public decimal AllowedAmount { get; set; }
     public decimal AppliedToDeductible { get; set; }

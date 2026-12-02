@@ -17,7 +17,7 @@ public class EobDocumentService : IEobDocumentService
             DocumentDate = DateTime.Now,
             ServiceDate = scenario.OccurredAt,
             Member = new Member{ Name = scenario.FirstName + " " + scenario.LastName, Email = scenario.Email },
-            Status = "Adjudicated",
+            Outcome = result.Outcome,
             BilledAmount = scenario.BilledAmount,
             AllowedAmount = scenario.AllowedAmount,
             AppliedToDeductible = result.AppliedToDeductible,
@@ -28,7 +28,6 @@ public class EobDocumentService : IEobDocumentService
             PlanPays = result.InsurerPayment,
             OutOfPocketSpent = result.OutOfPocketSpent,
             AnnualOutOfPocketMaximum = scenario.Policy.AnnualOutOfPocketMaximum,
-            Summary = result.Summary,
         };
         var document = new EobDocument(model);
 

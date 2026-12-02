@@ -18,6 +18,8 @@ function ExplanationOfBenefits({eobData, scenarioData}) {
       console.error(e);
     }
   };
+
+  console.log(eobData);
   return (
     <div className="flex flex-col gap-1 bg-zinc-800/5 rounded-lg p-4 border border-zinc-300">
       <div>
@@ -28,7 +30,7 @@ function ExplanationOfBenefits({eobData, scenarioData}) {
             Adjudicated
           </p>
         </div>
-        <p>EOB ID: XXXXXXXX</p>
+        <p>Reference #CH-000123</p>
       </div>
       {/* EOB Breakdown Table */}
       <div className="bg-white rounded-lg border border-zinc-300 overflow-hidden">
@@ -66,6 +68,58 @@ function ExplanationOfBenefits({eobData, scenarioData}) {
       {/* Additional Scenario Info */}
       {/* This will show an important fact pertaining to each scenario depending on scenarioId */}
       <div className="flex flex-col items-center gap-4">
+        {/* Scenario 1: Below deductible */}
+        {scenarioData.scenarioId == 1 && (
+          <>
+            <p className="text-sm">
+              <span className="font-semibold">Deductible Progress:</span>{" "}
+              <span className="bg-green-500/20 p-1 rounded-lg font-medium">
+                ${(scenarioData.deductibleMet + eobData.appliedToDeductible).toLocaleString()} / ${scenarioData.policy.annualDeductible.toLocaleString()}
+              </span>{" "}
+              reached after this claim.
+            </p>
+            {/* Info Box */}
+            <div className="bg-secondary/40 w-full rounded-lg p-2 flex justify-between gap-2">
+              <Info24Regular aria-label="Info" className="text-primary shrink-0" />
+              <p className="text-pretty text-sm">The member has not yet satisfied their annual deductible. The full allowed amount is applied towards the deductible, and the member is responsible for the eligible cost of this claim.</p>
+            </div>
+          </>
+        )}
+        {/* Scenario 2: Crossing deductible */}
+        {scenarioData.scenarioId == 2 && (
+          <>
+            <p className="text-sm">
+              <span className="font-semibold">Deductible Progress:</span>{" "}
+              <span className="bg-green-500/20 p-1 rounded-lg font-medium">
+                ${(scenarioData.deductibleMet + eobData.appliedToDeductible).toLocaleString()} / ${scenarioData.policy.annualDeductible.toLocaleString()}
+              </span>{" "}
+              reached after this claim.
+            </p>
+            {/* Info Box */}
+            <div className="bg-secondary/40 w-full rounded-lg p-2 flex justify-between gap-2">
+              <Info24Regular aria-label="Info" className="text-primary shrink-0" />
+              <p className="text-pretty text-sm">This claim satisfies the member's remaining annual deductible. Any remaining eligible costs are subject to the policy's coinsurance rate, within the out-of-pocket maximum.</p>
+            </div>
+          </>
+        )}
+        {/* Scenario 3: Deductible already met (coinsurance kicks in) */}
+        {scenarioData.scenarioId == 3 && (
+          <>
+            <p className="text-sm">
+              <span className="font-semibold">Deductible Progress:</span>{" "}
+              <span className="bg-green-500/20 p-1 rounded-lg font-medium">
+                ${(scenarioData.deductibleMet + eobData.appliedToDeductible).toLocaleString()} / ${scenarioData.policy.annualDeductible.toLocaleString()}
+              </span>{" "}
+              reached after this claim.
+            </p>
+            {/* Info Box */}
+            <div className="bg-secondary/40 w-full rounded-lg p-2 flex justify-between gap-2">
+              <Info24Regular aria-label="Info" className="text-primary shrink-0" />
+              <p className="text-pretty text-sm">The member has already satisfied their annual deductible. Eligible costs are shared between the member and the insurance plan according to the policy's coinsurance rate.</p>
+            </div>
+          </>
+        )}
+        {/* Scenario 4: Near out of pocket maximum */}
         {scenarioData.scenarioId == 4 && (
           <>
             <p className="text-sm">
@@ -79,6 +133,16 @@ function ExplanationOfBenefits({eobData, scenarioData}) {
             <div className="bg-secondary/40 w-full rounded-lg p-2 flex justify-between gap-2">
               <Info24Regular aria-label="Info" className="text-primary shrink-0" />
               <p className="text-pretty text-sm">Because the member is near the out-of-pocket maximum, the plan covers nearly all remaining eligible costs after the final deductible amount.</p>
+            </div>
+          </>
+        )}
+        {/* Scenario 5: Policy expired*/}
+        {scenarioData.scenarioId == 5 && (
+          <>
+            {/* Info Box */}
+            <div className="bg-red-500/40 w-full rounded-lg p-2 flex justify-between gap-2">
+              <Info24Regular aria-label="Info" className="text-red-600 shrink-0" />
+              <p className="text-pretty text-sm">The date of service falls outside the policy's active coverage period. The claim is not eligible for benefits under this policy.</p>
             </div>
           </>
         )}

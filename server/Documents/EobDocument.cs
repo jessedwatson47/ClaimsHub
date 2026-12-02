@@ -95,7 +95,7 @@ public class EobDocument : IDocument
               row.RelativeItem().Column(column =>
             {
                 column.Item().Text("Status").FontSize(10).Light();
-                column.Item().Text($"{Model.Status}");
+                column.Item().Text($"{Model.Outcome}");
             });
             }
             );

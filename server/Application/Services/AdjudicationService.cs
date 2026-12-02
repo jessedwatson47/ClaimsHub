@@ -7,7 +7,10 @@ public class AdjudicationService : IAdjudicationService
 {
     public async Task<AdjudicationResult?> Calculate(Scenario s)
     {
-
+        if (s.OccurredAt > s.Policy.EndsAt || s.OccurredAt < s.Policy.StartedAt)
+        {
+            return new AdjudicationResult(0, 0, 0, 0, 0, new AdjudicationOutcome(AdjudicationOutcome.Outcomes.OutsideCoveragePeriod, "This claim brings the member to their annual out-of-pocket maximum. The member's responsibility is limited to the remaining amount before that threshold, with the plan covering the remaining eligible costs."));
+        }
         var remainingDeductible = Math.Max(0, s.Policy.AnnualDeductible - s.DeductibleMet); // Member's current remainder of their deductible
         var appliedToDeductible = Math.Min(s.AllowedAmount, remainingDeductible); // How much is applied to their deductible, its either the full agreed upon allowed amount, or the remaining deductible.
         var afterDeductible = s.AllowedAmount - appliedToDeductible; // Running total after deductible is subtracted, this is to determine how much the insurer pays.
@@ -19,33 +22,49 @@ public class AdjudicationService : IAdjudicationService
         var deductibleApplied = Math.Min(appliedToDeductible, memberBilledAmount);
         var finalCoinsurance = memberBilledAmount - deductibleApplied;
         var finalOutOfPocket = s.OutOfPocketSpent + memberBilledAmount;
-        var summary = GenerateSummary(finalOutOfPocket, s.Policy.AnnualOutOfPocketMaximum, remainingDeductible, deductibleApplied, s.Policy.AnnualDeductible); 
-        return new AdjudicationResult(memberBilledAmount, insurerPayment, deductibleApplied, finalCoinsurance, finalOutOfPocket, summary);
+        var outcome = GenerateOutcome(finalOutOfPocket, s.Policy.AnnualOutOfPocketMaximum, s.DeductibleMet, deductibleApplied, s.Policy.AnnualDeductible, s.OccurredAt, s.Policy.EndsAt, s.Policy.StartedAt); 
+        return new AdjudicationResult(memberBilledAmount, insurerPayment, deductibleApplied, finalCoinsurance, finalOutOfPocket, outcome);
 
     }
 
-    private string GenerateSummary(decimal finalOutOfPocket, decimal annualOutOfPocketMaximum, decimal remainingDeductible, decimal deductibleApplied, decimal annualDeductible)
+    private AdjudicationOutcome GenerateOutcome(decimal finalOutOfPocket, decimal annualOutOfPocketMaximum, decimal deductibleMet, decimal deductibleApplied, decimal annualDeductible, DateTime occuredAt, DateTime endsAt, DateTime startedAt)
     {
-        if (finalOutOfPocket >= annualOutOfPocketMaximum)
+        AdjudicationOutcome.Outcomes outcome;
+        if (occuredAt > endsAt || occuredAt < startedAt)
         {
-            return "Plan covers remaining eligible costs";
+            outcome = AdjudicationOutcome.Outcomes.OutsideCoveragePeriod;
         }
-        else if ((remainingDeductible + deductibleApplied) < annualDeductible)
+        else if (finalOutOfPocket >= annualOutOfPocketMaximum)
         {
-            return "Member pays towards deductible";
+            outcome = AdjudicationOutcome.Outcomes.OutOfPocketMaximumReached;
         }
-        else if ((remainingDeductible + deductibleApplied) == annualDeductible)
+        else if (deductibleMet == annualDeductible)
         {
-            if (remainingDeductible < annualDeductible)
-            {
-                return "Member pays towards deductible, hits limit and coinsurance rate applies where applicable.";
-            }
-            else
-            {
-                return "Coinsurance applies where applicable.";
-            }
+            outcome = AdjudicationOutcome.Outcomes.DeductibleAlreadyMet;
         }
-        return "For more information on your claim, contact us!";
+        else if ((deductibleMet + deductibleApplied) >= annualDeductible)
+        {
+            outcome = AdjudicationOutcome.Outcomes.DeductibleReached;
+        }
+        else
+        {
+            outcome = AdjudicationOutcome.Outcomes.BelowDeductible;
+        }
+       return new AdjudicationOutcome(outcome, GenerateSummary(outcome));
+    }
+
+    private string GenerateSummary(AdjudicationOutcome.Outcomes outcome)
+    {
+        return outcome switch
+        {
+            AdjudicationOutcome.Outcomes.OutOfPocketMaximumReached => "This claim brings the member to their annual out-of-pocket maximum. The member's responsibility is limited to the remaining amount before that threshold, with the plan covering the remaining eligible costs.",
+            AdjudicationOutcome.Outcomes.BelowDeductible => "The member has not yet satisfied their annual deductible. The full allowed amount is applied towards the deductible, and the member is responsible for the eligible cost of this claim.",
+            AdjudicationOutcome.Outcomes.DeductibleReached => "This claim satisfies the member's remaining annual deductible. Any remaining eligible costs are subject to the policy's coinsurance rate, within the out-of-pocket maximum.",
+            AdjudicationOutcome.Outcomes.DeductibleAlreadyMet => "The member has already satisfied their annual deductible. Eligible costs are shared between the member and the insurance plan according to the policy's coinsurance rate.",
+            AdjudicationOutcome.Outcomes.OutsideCoveragePeriod => "The date of service falls outside the policy's active coverage period. The claim is not eligible for benefits under this policy.",
+            _ => throw new ArgumentOutOfRangeException(nameof(outcome))
+        };
+        
     }
     
 }

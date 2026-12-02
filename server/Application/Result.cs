@@ -18,4 +18,24 @@ public class Result<T>
     }
 }
 
-public record AdjudicationResult(decimal MemberPayment, decimal InsurerPayment, decimal AppliedToDeductible, decimal MemberCoinsurance, decimal OutOfPocketSpent, string Summary);
+public record AdjudicationResult(decimal MemberPayment, decimal InsurerPayment, decimal AppliedToDeductible, decimal MemberCoinsurance, decimal OutOfPocketSpent, AdjudicationOutcome Outcome);
+public class AdjudicationOutcome
+{
+    public enum Outcomes
+    {
+        BelowDeductible,
+        DeductibleReached,
+        DeductibleAlreadyMet,
+        OutOfPocketMaximumReached,
+        OutsideCoveragePeriod
+    }
+    public Outcomes Outcome { get; set; }
+    public string Summary { get; set; }= string.Empty;
+
+    public AdjudicationOutcome(Outcomes outcome, string summary)
+    {
+        Outcome = outcome;
+        Summary = summary;
+    }
+
+}
