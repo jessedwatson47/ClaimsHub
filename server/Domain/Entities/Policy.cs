@@ -8,7 +8,14 @@ public class Policy
     public DateTime EndsAt {get; set;}
     public decimal AnnualDeductible {get; set;}
     public decimal AnnualOutOfPocketMaximum {get; set;}
-    public decimal CoinsuranceRate {get; set;}
+    public decimal CoinsuranceRate {get; set
+    {
+        if (value < 0 || value > 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(value), "Coinsurance rate must be between 0 and 1");
+            }
+        field = value;
+    }}
 
     public ICollection <Claim> Claims { get; } = new List<Claim>();
 

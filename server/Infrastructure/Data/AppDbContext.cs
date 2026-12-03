@@ -17,8 +17,8 @@ public class AppDbContext : DbContext
         // Seeding
         modelBuilder.Entity<Policy>()
             .HasData(
-                new Policy("A101", new DateTime(2026, 1, 1, 00, 00, 00, DateTimeKind.Utc), new DateTime(2027, 1, 1, 00, 00, 00, DateTimeKind.Utc), 2250, 5000, 0.00m) { PolicyId = -1 },
-                new Policy("B202", new DateTime(2025, 1, 1, 00, 00, 00, DateTimeKind.Utc), new DateTime(2026, 1, 1, 00, 00, 00, DateTimeKind.Utc), 1000, 4000, 0.10m) { PolicyId = -2 }
+                new Policy("A101", new DateTime(2026, 1, 1, 00, 00, 00, DateTimeKind.Utc), new DateTime(2027, 1, 1, 00, 00, 00, DateTimeKind.Utc), 2250, 5000, 0.20m) { PolicyId = -1 },
+                new Policy("B202", new DateTime(2025, 1, 1, 00, 00, 00, DateTimeKind.Utc), new DateTime(2026, 1, 1, 00, 00, 00, DateTimeKind.Utc), 1000, 4000, 0.20m) { PolicyId = -2 }
                 
             );
 
