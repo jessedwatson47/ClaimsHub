@@ -108,7 +108,7 @@ namespace server.Migrations
                             PolicyId = -1,
                             AnnualDeductible = 2250m,
                             AnnualOutOfPocketMaximum = 5000m,
-                            CoinsuranceRate = 0.00m,
+                            CoinsuranceRate = 0.20m,
                             EndsAt = new DateTime(2027, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             PolicyNumber = "A101",
                             StartedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
@@ -118,7 +118,7 @@ namespace server.Migrations
                             PolicyId = -2,
                             AnnualDeductible = 1000m,
                             AnnualOutOfPocketMaximum = 4000m,
-                            CoinsuranceRate = 0.10m,
+                            CoinsuranceRate = 0.20m,
                             EndsAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             PolicyNumber = "B202",
                             StartedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)

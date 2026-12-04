@@ -9,7 +9,7 @@ public class AdjudicationService : IAdjudicationService
     {
         if (s.OccurredAt > s.Policy.EndsAt || s.OccurredAt < s.Policy.StartedAt)
         {
-            return new AdjudicationResult(0, 0, 0, 0, 0, new AdjudicationOutcome(AdjudicationOutcome.Outcomes.OutsideCoveragePeriod, "This claim brings the member to their annual out-of-pocket maximum. The member's responsibility is limited to the remaining amount before that threshold, with the plan covering the remaining eligible costs."));
+            return new AdjudicationResult(0, 0, 0, 0, 0, new AdjudicationOutcome(AdjudicationOutcome.Outcomes.OutsideCoveragePeriod, "The date of service falls outside the policy's active coverage period. The claim is not eligible for benefits under this policy."));
         }
         var remainingDeductible = Math.Max(0, s.Policy.AnnualDeductible - s.DeductibleMet); // Member's current remainder of their deductible
         var appliedToDeductible = Math.Min(s.AllowedAmount, remainingDeductible); // How much is applied to their deductible, its either the full agreed upon allowed amount, or the remaining deductible.
@@ -27,10 +27,11 @@ public class AdjudicationService : IAdjudicationService
 
     }
 
-    private AdjudicationOutcome GenerateOutcome(decimal finalOutOfPocket, decimal annualOutOfPocketMaximum, decimal deductibleMet, decimal deductibleApplied, decimal annualDeductible, DateTime occuredAt, DateTime endsAt, DateTime startedAt)
+    private AdjudicationOutcome GenerateOutcome(decimal finalOutOfPocket, decimal annualOutOfPocketMaximum, decimal deductibleMet, decimal deductibleApplied, decimal annualDeductible, DateTime occurredAt, DateTime endsAt, DateTime startedAt)
     {
+        Console.WriteLine(occurredAt.ToLongDateString());
         AdjudicationOutcome.Outcomes outcome;
-        if (occuredAt > endsAt || occuredAt < startedAt)
+        if (occurredAt > endsAt || occurredAt < startedAt)
         {
             outcome = AdjudicationOutcome.Outcomes.OutsideCoveragePeriod;
         }

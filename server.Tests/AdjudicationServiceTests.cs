@@ -6,8 +6,9 @@ namespace server.Tests;
 public class UnitTest1
 {
     private readonly Policy A101 = new Policy("A101", new DateTime(2026, 01, 01), new DateTime(2026, 12, 31), 2250, 5000, 0.2M);
-    private readonly Policy B202 = new Policy("B202", new DateTime(2025, 01, 01), new DateTime(2026, 12, 31), 1000, 4000, 0.2M);
+    private readonly Policy B202 = new Policy("B202", new DateTime(2025, 01, 01), new DateTime(2025, 12, 31), 1000, 4000, 0.2M);
 
+    #region Core 5 Scenario Tests
     [Fact]
     public async Task Calculate_BelowDeductible_MemberPaysAllowedAmount()
     {
@@ -44,16 +45,16 @@ public class UnitTest1
         Assert.Equal(AdjudicationOutcome.Outcomes.BelowDeductible, result.Outcome.Outcome);
     }
 
-     [Fact]
-    public async Task Calculate_CrossingDeductible_MemberPaysAllowedAmount()
+    [Fact]
+    public async Task Calculate_CrossingDeductible_AppliesDeductibleAndCoinsurance()
     {
         // Arrange
         var service = new AdjudicationService();
 
         var scenario = new Scenario 
         (
-            "Below deductible test",                                // ScenarioTitle
-            "Member has not satisfied their annual deductible",     // ScenarioDescription
+            "Crossing deductible test",                             // ScenarioTitle
+            "Member satisfies deductible in this claim",            // ScenarioDescription
             "Test",                                                 // FirstName
             "Test",                                                 // LastName
             "Test@Test.com",                                        // Email
@@ -74,9 +75,158 @@ public class UnitTest1
         // Assert
         Assert.Equal(600, result.MemberPayment);
         Assert.Equal(400, result.InsurerPayment);
-        Assert.Equal(600, result.AppliedToDeductible);
+        Assert.Equal(500, result.AppliedToDeductible);
         Assert.Equal(100, result.MemberCoinsurance);
-        Assert.Equal(600, result.OutOfPocketSpent);
+        Assert.Equal(1750 + 600, result.OutOfPocketSpent);
         Assert.Equal(AdjudicationOutcome.Outcomes.DeductibleReached, result.Outcome.Outcome);
     }
+
+    [Fact]
+    public async Task Calculate_DeductibleAlreadyMet_AppliesCoinsurance()
+    {
+        // Arrange
+        var service = new AdjudicationService();
+
+        var scenario = new Scenario 
+        (
+            "Deductible already met test",                          // ScenarioTitle
+            "Member has already satisfied their annual deductible", // ScenarioDescription
+            "Test",                                                 // FirstName
+            "Test",                                                 // LastName
+            "Test@Test.com",                                        // Email
+            new DateTime(2025, 06, 15),                             // OccuredAt
+            1500,                                                   // BilledAmount
+            1000,                                                   // AllowedAmount
+            1000,                                                   // DeductibleMet
+            1200,                                                   // OutOfPocketSpent
+            -2                                                      // PolicyId
+        )
+        {
+            Policy = B202                                         // Object initializer to set the policy inside the Scenario object instance
+        };
+        
+        // Act
+        var result = await service.Calculate(scenario);
+
+        // Assert
+        Assert.Equal(200, result.MemberPayment);
+        Assert.Equal(800, result.InsurerPayment);
+        Assert.Equal(0, result.AppliedToDeductible);
+        Assert.Equal(200, result.MemberCoinsurance);
+        Assert.Equal(1200 + 200, result.OutOfPocketSpent);
+        Assert.Equal(AdjudicationOutcome.Outcomes.DeductibleAlreadyMet, result.Outcome.Outcome);
+    }
+
+    [Fact]
+    public async Task Calculate_CrossingOutOfPocketMaximum_CapsMemberPayment()
+    {
+        // Arrange
+        var service = new AdjudicationService();
+
+        var scenario = new Scenario 
+        (
+            "Out-of-pocket maximum test",                                   // ScenarioTitle
+            "Member crosses their annual out of pocket maximum",            // ScenarioDescription
+            "Test",                                                         // FirstName
+            "Test",                                                         // LastName
+            "Test@Test.com",                                                // Email
+            new DateTime(2025, 06, 15),                                     // OccuredAt
+            2800,                                                           // BilledAmount
+            2000,                                                           // AllowedAmount
+            1000,                                                           // DeductibleMet
+            3950,                                                           // OutOfPocketSpent
+            -2                                                              // PolicyId
+        )
+        {
+            Policy = B202                                           // Object initializer to set the policy inside the Scenario object instance
+        };
+        
+        // Act
+        var result = await service.Calculate(scenario);
+
+        // Assert
+        Assert.Equal(50, result.MemberPayment);
+        Assert.Equal(1950, result.InsurerPayment);
+        Assert.Equal(0, result.AppliedToDeductible);
+        Assert.Equal(50, result.MemberCoinsurance);
+        Assert.Equal(3950 + 50, result.OutOfPocketSpent);
+        Assert.Equal(AdjudicationOutcome.Outcomes.OutOfPocketMaximumReached, result.Outcome.Outcome);
+    }
+
+    [Fact]
+    public async Task Calculate_OutsideCoveragePeriod_RejectsClaim()
+    {
+        // Arrange
+        var service = new AdjudicationService();
+
+        var scenario = new Scenario 
+        (
+            "Outside coverage period test",                         // ScenarioTitle
+            "Claim falls outside coverage date range",              // ScenarioDescription
+            "Test",                                                 // FirstName
+            "Test",                                                 // LastName
+            "Test@Test.com",                                        // Email
+            new DateTime(2026, 06, 15),                             // OccuredAt
+            1500,                                                   // BilledAmount
+            1000,                                                   // AllowedAmount
+            1000,                                                   // DeductibleMet
+            1200,                                                   // OutOfPocketSpent
+            -2                                                      // PolicyId
+        )
+        {
+            Policy = B202                                           // Object initializer to set the policy inside the Scenario object instance
+        };
+        
+        // Act
+        var result = await service.Calculate(scenario);
+
+        // Assert
+        // When a claim is rejected all values are defaulted to 0
+        Assert.Equal(0, result.MemberPayment);
+        Assert.Equal(0, result.InsurerPayment);
+        Assert.Equal(0, result.AppliedToDeductible);
+        Assert.Equal(0, result.MemberCoinsurance);
+        Assert.Equal(0, result.OutOfPocketSpent);
+        Assert.Equal(AdjudicationOutcome.Outcomes.OutsideCoveragePeriod, result.Outcome.Outcome);
+    }
+    #endregion
+
+    #region Edge Cases
+    [Fact]
+    public async Task Calculate_OutOfPocketMaximumMet_PlanPaysAllowedAmount()
+    {
+        // Arrange
+        var service = new AdjudicationService();
+
+        var scenario = new Scenario 
+        (
+            "Outside coverage period test",                         // ScenarioTitle
+            "Claim falls outside coverage date range",              // ScenarioDescription
+            "Test",                                                 // FirstName
+            "Test",                                                 // LastName
+            "Test@Test.com",                                        // Email
+            new DateTime(2025, 06, 15),                             // OccuredAt
+            1500,                                                   // BilledAmount
+            1000,                                                   // AllowedAmount
+            1000,                                                   // DeductibleMet
+            4000,                                                   // OutOfPocketSpent
+            -2                                                      // PolicyId
+        )
+        {
+            Policy = B202                                           // Object initializer to set the policy inside the Scenario object instance
+        };
+        
+        // Act
+        var result = await service.Calculate(scenario);
+
+        // Assert
+        // When a claim is rejected all values are defaulted to 0
+        Assert.Equal(0, result.MemberPayment);
+        Assert.Equal(1000, result.InsurerPayment);
+        Assert.Equal(0, result.AppliedToDeductible);
+        Assert.Equal(0, result.MemberCoinsurance);
+        Assert.Equal(4000, result.OutOfPocketSpent);
+        Assert.Equal(AdjudicationOutcome.Outcomes.OutOfPocketMaximumReached, result.Outcome.Outcome);
+    }
+    #endregion
 }
