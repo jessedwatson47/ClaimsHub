@@ -27,7 +27,8 @@ public class AdjudicationOutcome
         DeductibleReached,
         DeductibleAlreadyMet,
         OutOfPocketMaximumReached,
-        OutsideCoveragePeriod
+        OutsideCoveragePeriod,
+        NoEligibleCosts
     }
     public Outcomes Outcome { get; set; }
     public string Summary { get; set; }= string.Empty;

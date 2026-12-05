@@ -22,18 +22,22 @@ public class AdjudicationService : IAdjudicationService
         var deductibleApplied = Math.Min(appliedToDeductible, memberBilledAmount);
         var finalCoinsurance = memberBilledAmount - deductibleApplied;
         var finalOutOfPocket = s.OutOfPocketSpent + memberBilledAmount;
-        var outcome = GenerateOutcome(finalOutOfPocket, s.Policy.AnnualOutOfPocketMaximum, s.DeductibleMet, deductibleApplied, s.Policy.AnnualDeductible, s.OccurredAt, s.Policy.EndsAt, s.Policy.StartedAt); 
+        var outcome = GenerateOutcome(finalOutOfPocket, s.Policy.AnnualOutOfPocketMaximum, s.DeductibleMet, deductibleApplied, s.Policy.AnnualDeductible, s.OccurredAt, s.Policy.EndsAt, s.Policy.StartedAt, s.AllowedAmount); 
         return new AdjudicationResult(memberBilledAmount, insurerPayment, deductibleApplied, finalCoinsurance, finalOutOfPocket, outcome);
 
     }
 
-    private AdjudicationOutcome GenerateOutcome(decimal finalOutOfPocket, decimal annualOutOfPocketMaximum, decimal deductibleMet, decimal deductibleApplied, decimal annualDeductible, DateTime occurredAt, DateTime endsAt, DateTime startedAt)
+    private AdjudicationOutcome GenerateOutcome(decimal finalOutOfPocket, decimal annualOutOfPocketMaximum, decimal deductibleMet, decimal deductibleApplied, decimal annualDeductible, DateTime occurredAt, DateTime endsAt, DateTime startedAt, decimal allowedAmount)
     {
         Console.WriteLine(occurredAt.ToLongDateString());
         AdjudicationOutcome.Outcomes outcome;
         if (occurredAt > endsAt || occurredAt < startedAt)
         {
             outcome = AdjudicationOutcome.Outcomes.OutsideCoveragePeriod;
+        }
+        else if (allowedAmount == 0)
+        {
+            outcome = AdjudicationOutcome.Outcomes.NoEligibleCosts;
         }
         else if (finalOutOfPocket >= annualOutOfPocketMaximum)
         {
@@ -63,6 +67,7 @@ public class AdjudicationService : IAdjudicationService
             AdjudicationOutcome.Outcomes.DeductibleReached => "This claim satisfies the member's remaining annual deductible. Any remaining eligible costs are subject to the policy's coinsurance rate, within the out-of-pocket maximum.",
             AdjudicationOutcome.Outcomes.DeductibleAlreadyMet => "The member has already satisfied their annual deductible. Eligible costs are shared between the member and the insurance plan according to the policy's coinsurance rate.",
             AdjudicationOutcome.Outcomes.OutsideCoveragePeriod => "The date of service falls outside the policy's active coverage period. The claim is not eligible for benefits under this policy.",
+            AdjudicationOutcome.Outcomes.NoEligibleCosts => "The allowed amount for this claim is $0. Neither the member nor the insurance plan is responsible for any eligible costs.",
             _ => throw new ArgumentOutOfRangeException(nameof(outcome))
         };
         

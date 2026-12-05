@@ -193,7 +193,7 @@ public class UnitTest1
 
     #region Edge Cases
     [Fact]
-    public async Task Calculate_OutOfPocketMaximumMet_PlanPaysAllowedAmount()
+    public async Task Calculate_OutOfPocketMaximumReached_PlanPaysAllowedAmount()
     {
         // Arrange
         var service = new AdjudicationService();
@@ -229,8 +229,11 @@ public class UnitTest1
         Assert.Equal(AdjudicationOutcome.Outcomes.OutOfPocketMaximumReached, result.Outcome.Outcome);
     }
 
-    [Fact]
-    public async Task Calculate_IDontKnow_Yet()
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(2250, 2250)]
+    [InlineData(2250, 5000)]
+    public async Task Calculate_ZeroAllowedAmount_PreservesAccumulators(int deductibleMet, int outOfPocketSpent)
     {
         // Arrange
         var service = new AdjudicationService();
@@ -242,28 +245,27 @@ public class UnitTest1
             "Test",                                                 // FirstName
             "Test",                                                 // LastName
             "Test@Test.com",                                        // Email
-            new DateTime(2025, 06, 15),                             // OccuredAt
+            new DateTime(2026, 06, 15),                             // OccuredAt
             1500,                                                   // BilledAmount
             0,                                                   // AllowedAmount
-            1000,                                                   // DeductibleMet
-            4000,                                                   // OutOfPocketSpent
-            -2                                                      // PolicyId
+            deductibleMet,                                                   // DeductibleMet
+            outOfPocketSpent,                                                   // OutOfPocketSpent
+            -1                                                      // PolicyId
         )
         {
-            Policy = LowDeductiblePolicy                                           // Object initializer to set the policy inside the Scenario object instance
+            Policy = StandardPolicy                                           // Object initializer to set the policy inside the Scenario object instance
         };
         
         // Act
         var result = await service.Calculate(scenario);
 
         // Assert
-        // When a claim is rejected all values are defaulted to 0
         Assert.Equal(0, result.MemberPayment);
         Assert.Equal(0, result.InsurerPayment);
-        Assert.Equal(0, result.AppliedToDeductible);
+        Assert.Equal(deductibleMet, deductibleMet + result.AppliedToDeductible);
         Assert.Equal(0, result.MemberCoinsurance);
-        Assert.Equal(4000, result.OutOfPocketSpent);
-        Assert.Equal(AdjudicationOutcome.Outcomes.OutOfPocketMaximumReached, result.Outcome.Outcome);
+        Assert.Equal(outOfPocketSpent, result.OutOfPocketSpent);
+        Assert.Equal(AdjudicationOutcome.Outcomes.NoEligibleCosts, result.Outcome.Outcome);
     }
     #endregion
 }
