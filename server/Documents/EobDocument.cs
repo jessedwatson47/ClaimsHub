@@ -1,7 +1,7 @@
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
-
+using server.Result;
 public class EobDocument : IDocument
 {
     public EobModel Model { get; }
@@ -95,7 +95,7 @@ public class EobDocument : IDocument
               row.RelativeItem().Column(column =>
             {
                 column.Item().Text("Status").FontSize(10).Light();
-                column.Item().Text($"{Model.Outcome}");
+                column.Item().Text(Model.Outcome.Outcome != AdjudicationOutcome.Outcomes.OutsideCoveragePeriod ? "Adjudicated" : "Rejected");
             });
             }
             );
@@ -115,6 +115,7 @@ public class EobDocument : IDocument
 
             column.Item().Element(ComposeTable);
             column.Item().Element(ComposeAnnualMaximums);
+            column.Item().Element(ComposeSummary);
         });
     }
 
@@ -184,7 +185,7 @@ public class EobDocument : IDocument
                 column.Spacing(4);
                 var deductibleProgress = (float) (Model.DeductibleMet / Model.AnnualDeductible);
                 row.RelativeItem(Math.Clamp(deductibleProgress, 0, 1)).Background("#8ac4ff").Height(1);
-                row.RelativeItem().Background(Colors.Grey.Lighten3).Height(4);
+                row.RelativeItem().Background(Colors.Grey.Lighten3).Height(8);
             });
             column.Item().Text("Annual out-of-pocket maximum").SemiBold();
             column.Item().Text($"{Model.OutOfPocketSpent:C2} / {Model.AnnualOutOfPocketMaximum:C2}");
@@ -193,11 +194,21 @@ public class EobDocument : IDocument
                 column.Spacing(4);
                 var outOfPocketProgress = (float) (Model.OutOfPocketSpent / Model.AnnualOutOfPocketMaximum);
                 row.RelativeItem(Math.Clamp(outOfPocketProgress, 0, 1)).Background("#8ac4ff").Height(1);
-                row.RelativeItem().Background(Colors.Grey.Lighten3).Height(4);
+                row.RelativeItem().Background(Colors.Grey.Lighten3).Height(8);
             });
         });
         
             
         
+    }
+
+    void ComposeSummary(IContainer container)
+    {
+         container.Background("#8ac4ff").CornerRadius(6).Padding(10).Column(column =>
+        {
+            column.Spacing(5);
+            column.Item().Text("INFORMATION").FontSize(8);
+            column.Item().Text($"{Model.Outcome.Summary}");
+        });
     }
 }

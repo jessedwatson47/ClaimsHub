@@ -17,7 +17,7 @@ public record ScenarioSummaryDto(
 
 public record ScenarioDto
 (
-     int ScenarioId,
+    int ScenarioId,
     string ScenarioTitle,
     string ScenarioDescription,
     string PolicyNumber,

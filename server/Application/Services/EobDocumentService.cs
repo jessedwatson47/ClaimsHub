@@ -27,7 +27,7 @@ public class EobDocumentService : IEobDocumentService
             MemberResponsibility = result.MemberPayment,
             PlanPays = result.InsurerPayment,
             OutOfPocketSpent = result.OutOfPocketSpent,
-            AnnualOutOfPocketMaximum = scenario.Policy.AnnualOutOfPocketMaximum,
+            AnnualOutOfPocketMaximum = scenario.Policy.AnnualOutOfPocketMaximum
         };
         var document = new EobDocument(model);
 

@@ -5,8 +5,8 @@ namespace server.Tests;
 
 public class UnitTest1
 {
-    private readonly Policy A101 = new Policy("A101", new DateTime(2026, 01, 01), new DateTime(2026, 12, 31), 2250, 5000, 0.2M);
-    private readonly Policy B202 = new Policy("B202", new DateTime(2025, 01, 01), new DateTime(2025, 12, 31), 1000, 4000, 0.2M);
+    private readonly Policy StandardPolicy = new Policy("Standard", new DateTime(2026, 01, 01), new DateTime(2026, 12, 31), 2250, 5000, 0.2M); // Maps to A101
+    private readonly Policy LowDeductiblePolicy = new Policy("Low Deductible", new DateTime(2025, 01, 01), new DateTime(2025, 12, 31), 1000, 4000, 0.2M); // Maps to B202
 
     #region Core 5 Scenario Tests
     [Fact]
@@ -30,7 +30,7 @@ public class UnitTest1
             -1                                                      // PolicyId
         )
         {
-            Policy = A101                                         // Object initializer to set the policy inside the Scenario object instance
+            Policy = StandardPolicy                                         // Object initializer to set the policy inside the Scenario object instance
         };
         
         // Act
@@ -66,7 +66,7 @@ public class UnitTest1
             -1                                                      // PolicyId
         )
         {
-            Policy = A101                                         // Object initializer to set the policy inside the Scenario object instance
+            Policy = StandardPolicy                                         // Object initializer to set the policy inside the Scenario object instance
         };
         
         // Act
@@ -102,7 +102,7 @@ public class UnitTest1
             -2                                                      // PolicyId
         )
         {
-            Policy = B202                                         // Object initializer to set the policy inside the Scenario object instance
+            Policy = LowDeductiblePolicy                                         // Object initializer to set the policy inside the Scenario object instance
         };
         
         // Act
@@ -138,7 +138,7 @@ public class UnitTest1
             -2                                                              // PolicyId
         )
         {
-            Policy = B202                                           // Object initializer to set the policy inside the Scenario object instance
+            Policy = LowDeductiblePolicy                                           // Object initializer to set the policy inside the Scenario object instance
         };
         
         // Act
@@ -174,7 +174,7 @@ public class UnitTest1
             -2                                                      // PolicyId
         )
         {
-            Policy = B202                                           // Object initializer to set the policy inside the Scenario object instance
+            Policy = LowDeductiblePolicy                                           // Object initializer to set the policy inside the Scenario object instance
         };
         
         // Act
@@ -213,7 +213,7 @@ public class UnitTest1
             -2                                                      // PolicyId
         )
         {
-            Policy = B202                                           // Object initializer to set the policy inside the Scenario object instance
+            Policy = LowDeductiblePolicy                                           // Object initializer to set the policy inside the Scenario object instance
         };
         
         // Act
@@ -223,6 +223,43 @@ public class UnitTest1
         // When a claim is rejected all values are defaulted to 0
         Assert.Equal(0, result.MemberPayment);
         Assert.Equal(1000, result.InsurerPayment);
+        Assert.Equal(0, result.AppliedToDeductible);
+        Assert.Equal(0, result.MemberCoinsurance);
+        Assert.Equal(4000, result.OutOfPocketSpent);
+        Assert.Equal(AdjudicationOutcome.Outcomes.OutOfPocketMaximumReached, result.Outcome.Outcome);
+    }
+
+    [Fact]
+    public async Task Calculate_IDontKnow_Yet()
+    {
+        // Arrange
+        var service = new AdjudicationService();
+
+        var scenario = new Scenario 
+        (
+            "Allowed amount 0 test",                         // ScenarioTitle
+            "Claim falls outside coverage date range",              // ScenarioDescription
+            "Test",                                                 // FirstName
+            "Test",                                                 // LastName
+            "Test@Test.com",                                        // Email
+            new DateTime(2025, 06, 15),                             // OccuredAt
+            1500,                                                   // BilledAmount
+            0,                                                   // AllowedAmount
+            1000,                                                   // DeductibleMet
+            4000,                                                   // OutOfPocketSpent
+            -2                                                      // PolicyId
+        )
+        {
+            Policy = LowDeductiblePolicy                                           // Object initializer to set the policy inside the Scenario object instance
+        };
+        
+        // Act
+        var result = await service.Calculate(scenario);
+
+        // Assert
+        // When a claim is rejected all values are defaulted to 0
+        Assert.Equal(0, result.MemberPayment);
+        Assert.Equal(0, result.InsurerPayment);
         Assert.Equal(0, result.AppliedToDeductible);
         Assert.Equal(0, result.MemberCoinsurance);
         Assert.Equal(4000, result.OutOfPocketSpent);

@@ -3,6 +3,7 @@ import {Link, useParams} from "react-router";
 import ExplanationOfBenefits from "../components/ExplanationOfBenefits/ExplanationOfBenefits";
 const dbUrl = import.meta.env.VITE_API_URL;
 
+import {Globe24Regular} from "@fluentui/react-icons";
 function Scenario() {
   const [scenarioData, setScenarioData] = useState(null);
   const [eobData, setEobData] = useState(null);
@@ -50,6 +51,10 @@ function Scenario() {
 
           <article className="flex flex-col gap-1 border border-zinc-300 rounded-lg p-4">
             {/* User information & Date */}
+            <div className="bg-green-500/50 w-fit p-2 rounded-lg font-semibold items-center flex gap-2 tracking-widest text-sm">
+              <Globe24Regular aria-label="Globe" className="text-green-800" />
+              IN NETWORK
+            </div>
             <div className="flex flex-col justify-between">
               <p className="text-2xl font-bold">
                 {scenarioData.firstName} {scenarioData.lastName}
@@ -92,8 +97,6 @@ function Scenario() {
                 </div>
                 <progress aria-label="Out-of-pocket spending" value={scenarioData.outOfPocketSpent} max={scenarioData.policy.annualOutOfPocketMaximum} className="benefit-bar block h-2 w-full text-blue-400" />
               </div>
-              {/* Remaining before OOP max reached */}
-              <div className="bg-green-500/20 w-fit px-2 py-1 font-bold text-green-800 rounded-lg mt-2">${(scenarioData.policy.annualOutOfPocketMaximum - scenarioData.outOfPocketSpent).toLocaleString()} remaining</div>
             </div>
 
             {/* Adjudication Button */}
@@ -104,7 +107,8 @@ function Scenario() {
             </button>
           )}
           {/* EOB */}
-          <article>{eobData != null && <ExplanationOfBenefits eobData={eobData} scenarioData={scenarioData} />}</article>
+          {console.log(isFetching, eobData)}
+          <article>{!isFetching && eobData && <ExplanationOfBenefits eobData={eobData} scenarioData={scenarioData} />}</article>
         </>
       )}
     </div>
