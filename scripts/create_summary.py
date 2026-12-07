@@ -15,14 +15,23 @@ if counters is not None:
     passed = counters.get("passed", 0)
     failed = counters.get("failed", 0)
 
+resultIcon = { "Passed": ":white_check_mark:",
+              "Failed": ":x:"
+             }
+
 # print(f"Total: {total} | Passed: {passed} | Failed: {failed}")
 
 summary_file = os.getenv("GITHUB_STEP_SUMMARY")
 if summary_file:
     with open(summary_file, "a") as f:
-        f.write("| Test Name | Outcome |\n| --- | --- |\n")
+        # Total stats
+        f.write(f"Total: {total} | Passed: {passed} | Failed: {failed}\n")
+        
+        # Test summary table
+        f.write("\n| Test Name | Outcome |\n| --- | --- |\n")
         for result in root.findall(".//{*}UnitTestResult"):
             test_split = result.get("testName").split(".", 3)
-            f.write(f"| {test_split[3]} | {result.get('outcome')} |\n")
+            outcome = result.get('outcome')
+            f.write(f"| {test_split[3]} | {resultIcon(outcome, ":warning:")} |\n")
 
-        f.write(f"Total: {total} | Passed: {passed} | Failed: {failed}\n")
+        
