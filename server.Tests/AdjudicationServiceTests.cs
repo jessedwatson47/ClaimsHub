@@ -266,7 +266,6 @@ public class UnitTest1
         Assert.Equal(0, result.MemberCoinsurance);
         Assert.Equal(outOfPocketSpent, result.OutOfPocketSpent);
         Assert.Equal(AdjudicationOutcome.Outcomes.NoEligibleCosts, result.Outcome.Outcome);
-        // Comment to force the workflow...
     }
     #endregion
 }
