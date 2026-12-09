@@ -32,6 +32,6 @@ if summary_file:
         for result in root.findall(".//{*}UnitTestResult"):
             test_split = result.get("testName").split(".", 3)
             outcome = result.get('outcome')
-            f.write(f"| {test_split[3]} | {resultIcon(outcome, ":warning:")} |\n")
+            f.write(f"| {test_split[3]} | {resultIcon.get(outcome, ":warning:")} |\n")
 
         
