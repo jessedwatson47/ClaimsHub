@@ -25,13 +25,12 @@ public record ScenarioDto
     decimal DeductibleMet,
     decimal BilledAmount,
     decimal AllowedAmount,
-
-    // Pre-filled claim form data
+    decimal AnnualOutOfPocketMaximum,
+    decimal OutOfPocketSpent,
+    decimal CoinsuranceRate,
+    
     string FirstName,
     string LastName,
     string Email,
-    DateTime OccurredAt,
-    decimal AnnualOutOfPocketMaximum,
-    decimal CoinsuranceRate,
-    decimal OutOfPocketSpent
+    DateTime OccurredAt
 );

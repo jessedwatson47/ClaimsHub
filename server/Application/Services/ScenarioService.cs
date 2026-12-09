@@ -13,24 +13,19 @@ public class ScenarioService : IScenariosService
         _repository = repository;
     }
 
-    public async Task<Scenario?> GetById(int id)
+    public async Task<ScenarioDto?> GetById(int id)
     {
-        try
-        {
-            var scenario = await _repository.GetByIdAsync(id);
-            return scenario;
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine(e.Message);
-            return null;
-        }
+        var scenario = await _repository.GetByIdAsync(id);
+        if (scenario is null) return null;
+
+        return ScenarioMapper.ToScenario(scenario);
     }
 
       public async Task<IEnumerable<ScenarioSummaryDto>> GetAll()
     {
         var scenarios = await _repository.GetAllAsync();
         var scenarioSummaryDtos = scenarios.Select(s => ScenarioMapper.ToSummary(s)).ToList();
+        
         return scenarioSummaryDtos;
     }
 }
