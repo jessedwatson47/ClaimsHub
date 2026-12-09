@@ -4,5 +4,5 @@ namespace server.Interfaces;
 public interface IPoliciesService
 {
     Task<Policy?> GetById(int id);
-    Task<IEnumerable<Policy?>> GetAll();
+    Task<IEnumerable<Policy>> GetAll();
 }

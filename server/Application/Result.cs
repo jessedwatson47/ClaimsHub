@@ -7,7 +7,7 @@ public class Result<T>
         Fail,
         Error
     }
-    public T Data {get; set;} = default(T);
+    public T? Data {get; set;} = default(T);
     public ResultTypes Status {get; set;}
     public string ErrorMessage {get; set;} = string.Empty;
     public Result(T data, ResultTypes status, string errorMessage)

@@ -5,5 +5,5 @@ namespace server.Interfaces;
 
 public interface IAdjudicationService
 {
-    Task<AdjudicationResult?> Calculate(Scenario scenario);
+    Task<AdjudicationResult> Calculate(Scenario scenario);
 }

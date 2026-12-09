@@ -25,17 +25,9 @@ public class PolicyService : IPoliciesService
         }
     }
 
-      public async Task<IEnumerable<Policy?>> GetAll()
+      public async Task<IEnumerable<Policy>> GetAll()
     {
-        try
-        {
             var policies = await _repository.GetAllAsync();
             return policies;
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine(e.Message);
-            return null;
-        }
     }
 }

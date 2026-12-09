@@ -5,7 +5,7 @@ using server.Entities;
 namespace server.Services;
 public class AdjudicationService : IAdjudicationService
 {
-    public async Task<AdjudicationResult?> Calculate(Scenario s)
+    public async Task<AdjudicationResult> Calculate(Scenario s)
     {
         if (s.OccurredAt > s.Policy.EndsAt || s.OccurredAt < s.Policy.StartedAt)
         {

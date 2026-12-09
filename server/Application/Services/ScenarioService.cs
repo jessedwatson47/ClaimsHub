@@ -27,18 +27,10 @@ public class ScenarioService : IScenariosService
         }
     }
 
-      public async Task<IEnumerable<ScenarioSummaryDto?>> GetAll()
+      public async Task<IEnumerable<ScenarioSummaryDto>> GetAll()
     {
-        try
-        {
-            var scenarios = await _repository.GetAllAsync();
-            var scenarioSummaryDtos = scenarios.Select(s => ScenarioMapper.ToSummary(s)).ToList();
-            return scenarioSummaryDtos;
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine(e.Message);
-            return null;
-        }
+        var scenarios = await _repository.GetAllAsync();
+        var scenarioSummaryDtos = scenarios.Select(s => ScenarioMapper.ToSummary(s)).ToList();
+        return scenarioSummaryDtos;
     }
 }

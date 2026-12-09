@@ -6,7 +6,7 @@ public class EobModel
     public DateTime DocumentDate { get; set; }
     public DateTime ServiceDate { get; set; }
     public Member Member { get; set; } = new Member();
-    public AdjudicationOutcome Outcome { get; set; }
+    public required AdjudicationOutcome Outcome { get; set; }
     public decimal BilledAmount { get; set; }
     public decimal AllowedAmount { get; set; }
     public decimal AppliedToDeductible { get; set; }

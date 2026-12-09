@@ -5,5 +5,5 @@ namespace server.Interfaces;
 public interface IScenariosService
 {
     Task<Scenario?> GetById(int id);
-    Task<IEnumerable<ScenarioSummaryDto?>> GetAll();
+    Task<IEnumerable<ScenarioSummaryDto>> GetAll();
 }

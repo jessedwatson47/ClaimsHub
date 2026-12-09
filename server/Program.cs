@@ -42,9 +42,12 @@ builder.Services.AddScoped<IEobDocumentService, EobDocumentService>();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+builder.Services.AddProblemDetails();
 
 var app = builder.Build();
-
+// Configure exception handler
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
