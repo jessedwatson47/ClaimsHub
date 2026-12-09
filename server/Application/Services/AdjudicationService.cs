@@ -5,6 +5,20 @@ using server.Entities;
 namespace server.Services;
 public class AdjudicationService : IAdjudicationService
 {
+    private readonly IScenariosRepository _scenarioRepository;
+
+    public AdjudicationService(IScenariosRepository scenarioRepository)
+    {
+        _scenarioRepository = scenarioRepository;
+    }
+
+    public async Task<AdjudicationResult?> AdjudicateAsync(int id)
+    {
+        var scenario = await _scenarioRepository.GetByIdAsync(id);
+        if (scenario is null) return null;
+        var result = await Calculate(scenario);
+        return result;
+    }
     public async Task<AdjudicationResult> Calculate(Scenario s)
     {
         if (s.OccurredAt > s.Policy.EndsAt || s.OccurredAt < s.Policy.StartedAt)

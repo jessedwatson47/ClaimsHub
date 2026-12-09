@@ -83,19 +83,19 @@ function Scenario() {
                 <div className="flex justify-between">
                   <p>Deductible</p>
                   <p>
-                    ${scenarioData.deductibleMet.toLocaleString()} / ${scenarioData.policy.annualDeductible.toLocaleString()}
+                    ${scenarioData.deductibleMet.toLocaleString()} / ${scenarioData.annualDeductible.toLocaleString()}
                   </p>
                 </div>
-                <progress aria-label="Deductible met" value={scenarioData.deductibleMet} max={scenarioData.policy.annualDeductible} className="benefit-bar block h-2 w-full text-green-500" />
+                <progress aria-label="Deductible met" value={scenarioData.deductibleMet} max={scenarioData.annualDeductible} className="benefit-bar block h-2 w-full text-green-500" />
               </div>
               <div className="flex flex-col gap-1">
                 <div className="flex justify-between">
                   <p>Out of Pocket Maximum</p>
                   <p>
-                    ${scenarioData.outOfPocketSpent.toLocaleString()} / ${scenarioData.policy.annualOutOfPocketMaximum.toLocaleString()}
+                    ${scenarioData.outOfPocketSpent.toLocaleString()} / ${scenarioData.annualOutOfPocketMaximum.toLocaleString()}
                   </p>
                 </div>
-                <progress aria-label="Out-of-pocket spending" value={scenarioData.outOfPocketSpent} max={scenarioData.policy.annualOutOfPocketMaximum} className="benefit-bar block h-2 w-full text-blue-400" />
+                <progress aria-label="Out-of-pocket spending" value={scenarioData.outOfPocketSpent} max={scenarioData.annualOutOfPocketMaximum} className="benefit-bar block h-2 w-full text-blue-400" />
               </div>
             </div>
 

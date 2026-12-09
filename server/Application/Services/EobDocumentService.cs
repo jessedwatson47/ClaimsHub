@@ -9,8 +9,20 @@ using server.Entities;
 namespace server.Sevices;
 public class EobDocumentService : IEobDocumentService
 {
-    public byte[] GenerateEobPdf(AdjudicationResult result, Scenario scenario)
+    private readonly IScenariosRepository _scenarioRepository;
+    private readonly IAdjudicationService _adjudicationService;
+    public EobDocumentService(IScenariosRepository scenarioRepository, IAdjudicationService adjudicationService)
     {
+        _scenarioRepository = scenarioRepository;
+        _adjudicationService = adjudicationService;
+    }
+    public async Task<byte[]?> GenerateEobPdfAsync(int id)
+    {
+        var scenario = await _scenarioRepository.GetByIdAsync(id);
+        if (scenario is null) return null;
+        
+        var result = await _adjudicationService.Calculate(scenario);
+       
         var model = new EobModel
         {
             EobId = "CH-000123",

@@ -5,5 +5,5 @@ namespace server.Interfaces;
 
 public interface IEobDocumentService
 {
-    byte[] GenerateEobPdf(AdjudicationResult result, Scenario scenario);
+    Task<byte[]?> GenerateEobPdfAsync(int id);
 }

@@ -30,7 +30,7 @@ public class ScenarioController : ControllerBase
 
         if (scenario == null)
         {
-            return StatusCode(404, $"Couldn't find scenario with id {id}");
+            return NotFound($"Couldn't find scenario with id {id}");
         }
         return Ok(scenario);
     }
@@ -43,7 +43,7 @@ public class ScenarioController : ControllerBase
 
         if (scenarios == null)
         {
-            return StatusCode(404, "No scenarios exist.");
+            return NotFound("No scenarios exists");
         }
 
         return Ok(scenarios);
@@ -58,10 +58,10 @@ public class ScenarioController : ControllerBase
 
         if (scenario == null)
         {
-            return StatusCode(404, "No scenario exists.");
+            return NotFound($"Couldn't find scenario with id {id}");
         }
 
-        var eob = await _adjudicationService.Calculate(scenario);
+        var eob = await _adjudicationService.AdjudicateAsync(id);
 
         return Ok(eob);
     }
@@ -69,17 +69,8 @@ public class ScenarioController : ControllerBase
     [HttpGet("{id}/eob/pdf", Name = "GetEobPdfForScenarioId")]
     public async Task<IActionResult> GetEobPdfById(int id)
     {
-        var scenario = await _scenarioService.GetById(id);
-
-        if (scenario == null)
-        {
-            return StatusCode(404, "No scenario exists.");
-        }
-
-        var eob = await _adjudicationService.Calculate(scenario);
-        if (eob == null) return StatusCode(503, "Adjudication failed.");
-
-        var pdf = _eobDocumentService.GenerateEobPdf(eob, scenario);
+        var pdf = await _eobDocumentService.GenerateEobPdfAsync(id);
+        if (pdf is null) return NotFound($"Couldn't find scenario with id {id}");
 
         return File(pdf, "application/pdf", "eob.pdf");
     }

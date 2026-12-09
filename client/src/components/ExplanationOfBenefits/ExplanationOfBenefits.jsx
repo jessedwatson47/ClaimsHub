@@ -58,7 +58,7 @@ function ExplanationOfBenefits({eobData, scenarioData}) {
             </tr>
             <tr>
               <td className="text-left py-1.5 px-3">
-                Coinsurance <span className="text-xs text-page-text/50">({scenarioData.policy.coinsuranceRate * 100}%)</span>
+                Coinsurance <span className="text-xs text-page-text/50">({scenarioData.coinsuranceRate * 100}%)</span>
               </td>
               <td className="text-right py-1.5 px-3">${eobData.memberCoinsurance.toLocaleString()}</td>
             </tr>
@@ -84,7 +84,7 @@ function ExplanationOfBenefits({eobData, scenarioData}) {
             <p className="text-sm">
               <span className="font-semibold">Deductible Progress:</span>{" "}
               <span className="bg-green-500/20 p-1 rounded-lg font-medium">
-                ${(scenarioData.deductibleMet + eobData.appliedToDeductible).toLocaleString()} / ${scenarioData.policy.annualDeductible.toLocaleString()}
+                ${(scenarioData.deductibleMet + eobData.appliedToDeductible).toLocaleString()} / ${scenarioData.annualDeductible.toLocaleString()}
               </span>{" "}
               reached after this claim.
             </p>
@@ -101,7 +101,7 @@ function ExplanationOfBenefits({eobData, scenarioData}) {
             <p className="text-sm">
               <span className="font-semibold">Deductible Progress:</span>{" "}
               <span className="bg-green-500/20 p-1 rounded-lg font-medium">
-                ${(scenarioData.deductibleMet + eobData.appliedToDeductible).toLocaleString()} / ${scenarioData.policy.annualDeductible.toLocaleString()}
+                ${(scenarioData.deductibleMet + eobData.appliedToDeductible).toLocaleString()} / ${scenarioData.annualDeductible.toLocaleString()}
               </span>{" "}
               reached after this claim.
             </p>
@@ -118,7 +118,7 @@ function ExplanationOfBenefits({eobData, scenarioData}) {
             <p className="text-sm">
               <span className="font-semibold">Deductible Progress:</span>{" "}
               <span className="bg-green-500/20 p-1 rounded-lg font-medium">
-                ${(scenarioData.deductibleMet + eobData.appliedToDeductible).toLocaleString()} / ${scenarioData.policy.annualDeductible.toLocaleString()}
+                ${(scenarioData.deductibleMet + eobData.appliedToDeductible).toLocaleString()} / ${scenarioData.annualDeductible.toLocaleString()}
               </span>{" "}
               reached after this claim.
             </p>
@@ -135,7 +135,7 @@ function ExplanationOfBenefits({eobData, scenarioData}) {
             <p className="text-sm">
               <span className="font-semibold">Out-of-Pocket Max Progress:</span>{" "}
               <span className="bg-green-500/20 p-1 rounded-lg font-medium">
-                ${(scenarioData.outOfPocketSpent + eobData.memberPayment).toLocaleString()} / ${scenarioData.policy.annualOutOfPocketMaximum.toLocaleString()}
+                ${(scenarioData.outOfPocketSpent + eobData.memberPayment).toLocaleString()} / ${scenarioData.annualOutOfPocketMaximum.toLocaleString()}
               </span>{" "}
               reached after this claim.
             </p>
