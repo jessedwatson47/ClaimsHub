@@ -160,7 +160,7 @@ function ExplanationOfBenefits({eobData, scenarioData}) {
 
       {/* Buttons */}
       <div className="flex justify-between gap-4 mt-4">
-        <button onClick={() => downloadPdf()} className="bg-secondary py-2 px-6 font-semibold text-sm rounded-lg flex-1 flex gap-1 justify-between whitespace-nowrap items-center">
+        <button onClick={() => downloadPdf()} className="bg-secondary py-2 px-6 font-semibold text-sm rounded-lg flex-1 flex gap-1 justify-center whitespace-nowrap items-center">
           <ArrowDownload16Regular aria-label="Arrow Download" className="shrink-0" />
           Download PDF
         </button>
