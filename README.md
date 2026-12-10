@@ -68,4 +68,4 @@ My goal is to develop the skills necessary to independently design, devleop, imp
 
 ## Project Status
 
-This is an ongoing learning project, not a production insurance system. All claim scenarios are simulated, and the adjudication logic represents a simplified model of health insurance processing.
+This is an ongoing learning project, not a production insurance system. All claim scenarios are simulated, and the adjudication logic represents a simplified model of insurance processing.
