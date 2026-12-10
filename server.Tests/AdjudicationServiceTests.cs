@@ -1,6 +1,8 @@
 ﻿using server.Services;
 using server.Entities;
 using server.Result;
+using server.Interfaces;
+using NSubstitute;
 namespace server.Tests;
 
 public class UnitTest1
@@ -13,7 +15,7 @@ public class UnitTest1
     public async Task Calculate_BelowDeductible_MemberPaysAllowedAmount()
     {
         // Arrange
-        var service = new AdjudicationService();
+        var service = new AdjudicationService(Substitute.For<IScenariosRepository>());
 
         var scenario = new Scenario 
         (
@@ -49,7 +51,7 @@ public class UnitTest1
     public async Task Calculate_CrossingDeductible_AppliesDeductibleAndCoinsurance()
     {
         // Arrange
-        var service = new AdjudicationService();
+        var service = new AdjudicationService(Substitute.For<IScenariosRepository>());
 
         var scenario = new Scenario 
         (
@@ -85,7 +87,7 @@ public class UnitTest1
     public async Task Calculate_DeductibleAlreadyMet_AppliesCoinsurance()
     {
         // Arrange
-        var service = new AdjudicationService();
+        var service = new AdjudicationService(Substitute.For<IScenariosRepository>());
 
         var scenario = new Scenario 
         (
@@ -121,7 +123,7 @@ public class UnitTest1
     public async Task Calculate_CrossingOutOfPocketMaximum_CapsMemberPayment()
     {
         // Arrange
-        var service = new AdjudicationService();
+        var service = new AdjudicationService(Substitute.For<IScenariosRepository>());
 
         var scenario = new Scenario 
         (
@@ -157,7 +159,7 @@ public class UnitTest1
     public async Task Calculate_OutsideCoveragePeriod_RejectsClaim()
     {
         // Arrange
-        var service = new AdjudicationService();
+        var service = new AdjudicationService(Substitute.For<IScenariosRepository>());
 
         var scenario = new Scenario 
         (
@@ -196,7 +198,7 @@ public class UnitTest1
     public async Task Calculate_OutOfPocketMaximumReached_PlanPaysAllowedAmount()
     {
         // Arrange
-        var service = new AdjudicationService();
+        var service = new AdjudicationService(Substitute.For<IScenariosRepository>());
 
         var scenario = new Scenario 
         (
@@ -236,7 +238,7 @@ public class UnitTest1
     public async Task Calculate_ZeroAllowedAmount_PreservesAccumulators(int deductibleMet, int outOfPocketSpent)
     {
         // Arrange
-        var service = new AdjudicationService();
+        var service = new AdjudicationService(Substitute.For<IScenariosRepository>());
 
         var scenario = new Scenario 
         (
