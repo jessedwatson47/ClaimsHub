@@ -3,9 +3,11 @@ import {Warning16Regular} from "@fluentui/react-icons";
 import {Info24Regular} from "@fluentui/react-icons";
 import {ArrowDownload16Regular} from "@fluentui/react-icons";
 import {useParams} from "react-router";
+import type {ScenarioDto} from "../../types/scenario";
+import type {AdjudicationResultDto} from "../../types/adjudication";
 const dbUrl = import.meta.env.VITE_API_URL;
 
-function ExplanationOfBenefits({eobData, scenarioData}) {
+function ExplanationOfBenefits({eobData, scenarioData}: {eobData: AdjudicationResultDto; scenarioData: ScenarioDto}) {
   const params = useParams();
   const downloadPdf = async () => {
     try {
@@ -26,7 +28,7 @@ function ExplanationOfBenefits({eobData, scenarioData}) {
       <div>
         <div className="flex justify-between">
           <h2 className="font-bold text-xl">Explanation of Benefits</h2>
-          {eobData.outcome.outcome != 4 ? (
+          {eobData.outcome.outcome != "OutsideCoveragePeriod" ? (
             <p className="bg-green-500/50 py-1 px-2 text-xs font-medium rounded-lg flex gap-1 items-center ">
               <Checkmark16Regular aria-label="Checkmark" />
               Adjudicated
@@ -41,38 +43,41 @@ function ExplanationOfBenefits({eobData, scenarioData}) {
         <p>Reference #CH-000123</p>
       </div>
       {/* EOB Breakdown Table */}
-      <div className="bg-white rounded-lg border border-zinc-300 overflow-hidden">
-        <table className="w-full border-collapse">
-          <tbody className="divide-y divide-zinc-300">
-            <tr>
-              <td className="text-left py-1.5 px-3">Billed Amount</td>
-              <td className="text-right py-1.5 px-3">${scenarioData.billedAmount.toLocaleString()}</td>
-            </tr>
-            <tr>
-              <td className="text-left py-1 px-3">Allowed Amount</td>
-              <td className="text-right py-1.5 px-3">${scenarioData.allowedAmount.toLocaleString()}</td>
-            </tr>
-            <tr className="bg-green-500/20">
-              <td className="text-left py-1.5 px-3">Deductible Applied</td>
-              <td className="text-right py-1.5 px-3">${eobData.appliedToDeductible.toLocaleString()}</td>
-            </tr>
-            <tr>
-              <td className="text-left py-1.5 px-3">
-                Coinsurance <span className="text-xs text-page-text/50">({scenarioData.coinsuranceRate * 100}%)</span>
-              </td>
-              <td className="text-right py-1.5 px-3">${eobData.memberCoinsurance.toLocaleString()}</td>
-            </tr>
-            <tr className="bg-zinc-100 font-bold">
-              <td className="text-left py-1.5 px-3">Member Responsibility</td>
-              <td className="text-right py-1.5 px-3">${eobData.memberPayment.toLocaleString()}</td>
-            </tr>
-            <tr>
-              <td className="text-left py-1.5 px-3">Plan Pays</td>
-              <td className="text-right py-1.5 px-3">${eobData.insurerPayment.toLocaleString()}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      {eobData.outcome.outcome != "OutsideCoveragePeriod" && (
+        <div className="bg-white rounded-lg border border-zinc-300 overflow-hidden">
+          <table className="w-full border-collapse">
+            <tbody className="divide-y divide-zinc-300">
+              <tr>
+                <td className="text-left py-1.5 px-3">Billed Amount</td>
+                <td className="text-right py-1.5 px-3">${scenarioData.billedAmount.toLocaleString()}</td>
+              </tr>
+              <tr>
+                <td className="text-left py-1 px-3">Allowed Amount</td>
+                <td className="text-right py-1.5 px-3">${scenarioData.allowedAmount.toLocaleString()}</td>
+              </tr>
+              <tr className="bg-green-500/20">
+                <td className="text-left py-1.5 px-3">Deductible Applied</td>
+                <td className="text-right py-1.5 px-3">${eobData.appliedToDeductible.toLocaleString()}</td>
+              </tr>
+              <tr>
+                <td className="text-left py-1.5 px-3">
+                  Coinsurance <span className="text-xs text-page-text/50">({scenarioData.coinsuranceRate * 100}%)</span>
+                </td>
+                <td className="text-right py-1.5 px-3">${eobData.memberCoinsurance.toLocaleString()}</td>
+              </tr>
+              <tr className="bg-zinc-100 font-bold">
+                <td className="text-left py-1.5 px-3">Member Responsibility</td>
+                <td className="text-right py-1.5 px-3">${eobData.memberPayment.toLocaleString()}</td>
+              </tr>
+              <tr>
+                <td className="text-left py-1.5 px-3">Plan Pays</td>
+                <td className="text-right py-1.5 px-3">${eobData.insurerPayment.toLocaleString()}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      )}
+
       {/* Separator */}
       <div className="h-[0.5px] w-full bg-zinc-300 mb-4 mt-4"></div>
       {/* Additional Scenario Info */}

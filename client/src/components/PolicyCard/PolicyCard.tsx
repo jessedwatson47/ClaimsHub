@@ -1,6 +1,7 @@
 import React from "react";
-
-function PolicyCard({policy, registration}) {
+import type {Policy} from "../../types/policy";
+// Any typed temporarily
+function PolicyCard({policy, registration}: {policy: Policy; registration: any}) {
   return (
     <label className="border border-primary cursor-pointer">
       <input type="radio" value={policy.policyId} {...registration} className="sr-only peer" />

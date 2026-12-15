@@ -1,6 +1,6 @@
 import React from "react";
-
-function ClaimCard({claim}) {
+// Any typed temporarily, may delete this section
+function ClaimCard({claim}: {claim: any}) {
   return (
     <div className="flex flex-col bg-accent">
       <h1>Hey {claim.firstName} here is your claim information</h1>

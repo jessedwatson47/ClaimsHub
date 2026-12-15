@@ -1,8 +1,9 @@
 import React from "react";
+import type {ScenarioSummaryDto} from "../../types/scenario";
 import {ChevronRight24Filled} from "@fluentui/react-icons";
-function ScenarioSummaryCard({scenario}) {
+function ScenarioSummaryCard({scenario}: {scenario: ScenarioSummaryDto}) {
   return (
-    <div className="w-full border-1 border-zinc-300 rounded-lg p-2 cursor-pointer hover:border-primary">
+    <div className="w-full border border-zinc-300 rounded-lg p-2 cursor-pointer hover:border-primary">
       <div>
         <div className="flex justify-between">
           <div>

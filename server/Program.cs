@@ -5,6 +5,7 @@ using server.Services;
 using server.Entities;
 using QuestPDF.Infrastructure;
 using server.Sevices;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -39,7 +40,7 @@ builder.Services.AddScoped<IScenariosService, ScenarioService>();
 builder.Services.AddScoped<IAdjudicationService, AdjudicationService>();
 builder.Services.AddScoped<IEobDocumentService, EobDocumentService>();
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddOpenApi();
 
 builder.Services.AddProblemDetails();

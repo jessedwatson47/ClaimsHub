@@ -4,8 +4,9 @@ import ExplanationOfBenefits from "../components/ExplanationOfBenefits/Explanati
 const dbUrl = import.meta.env.VITE_API_URL;
 
 import {Globe24Regular} from "@fluentui/react-icons";
+import type {ScenarioDto} from "../types/scenario";
 function Scenario() {
-  const [scenarioData, setScenarioData] = useState(null);
+  const [scenarioData, setScenarioData] = useState<null | ScenarioDto>(null);
   const [eobData, setEobData] = useState(null);
   const [isFetching, setIsFetching] = useState(false);
   let params = useParams();
@@ -103,7 +104,7 @@ function Scenario() {
           </article>
           {eobData == null && (
             <button onClick={() => fetchEobData()} className="p-2 bg-secondary text-page-text hover:bg-primary cursor-pointer">
-              {isFetching ? "Calculating..." : "Adjudicate Claim"}
+              {isFetching ? "Processing..." : "Start Claim"}
             </button>
           )}
           {/* EOB */}

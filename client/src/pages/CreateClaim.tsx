@@ -3,6 +3,7 @@ import {zodResolver} from "@hookform/resolvers/zod";
 import {z} from "zod";
 import {useState, useEffect} from "react";
 import PolicyCard from "../components/PolicyCard/PolicyCard";
+import type {Policy} from "../types/policy";
 const dbUrl = import.meta.env.VITE_API_URL;
 
 const claimSchema = z.object({
@@ -13,16 +14,22 @@ const claimSchema = z.object({
   policyId: z.coerce.number(),
 });
 
+type CreateClaimDto = z.infer<typeof claimSchema>;
+
 function CreateClaim() {
-  const [policyData, setPolicyData] = useState(null);
+  const [policyData, setPolicyData] = useState<Policy[] | null>(null);
   console.log(policyData);
   useEffect(() => {
     const fetchPolicyData = async () => {
       try {
         var res = await fetch(`${dbUrl}/policy/all`);
-        var data = await res.json();
-        console.log(data);
-        setPolicyData(data);
+        if (res.ok) {
+          var data = await res.json();
+          console.log(data);
+          setPolicyData(data);
+        } else {
+          console.log("Error fetching data:", res.status);
+        }
       } catch (e) {
         console.error(e);
       }
@@ -38,7 +45,7 @@ function CreateClaim() {
     resolver: zodResolver(claimSchema),
   });
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (data: CreateClaimDto) => {
     await fetch(`${dbUrl}/claim`, {
       method: "POST",
       headers: {

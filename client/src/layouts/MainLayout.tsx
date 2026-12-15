@@ -6,7 +6,9 @@ function MainLayout() {
   return (
     <>
       <NavBar />
-      <Outlet />
+      <div className="md:max-w-5xl mx-auto">
+        <Outlet />
+      </div>
     </>
   );
 }
