@@ -22,9 +22,9 @@ function CreateClaim() {
   useEffect(() => {
     const fetchPolicyData = async () => {
       try {
-        var res = await fetch(`${dbUrl}/policy/all`);
+        const res = await fetch(`${dbUrl}/policy/all`);
         if (res.ok) {
-          var data = await res.json();
+          const data = await res.json();
           console.log(data);
           setPolicyData(data);
         } else {

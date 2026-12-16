@@ -14,8 +14,8 @@ function Scenario() {
   useEffect(() => {
     const fetchScenarioData = async () => {
       try {
-        var res = await fetch(`${dbUrl}/scenario/${params.scenarioId}`);
-        var data = await res.json();
+        const res = await fetch(`${dbUrl}/scenario/${params.scenarioId}`);
+        const data = await res.json();
         setScenarioData(data);
       } catch (e) {
         console.error(e);
@@ -28,8 +28,8 @@ function Scenario() {
   const fetchEobData = async () => {
     try {
       setIsFetching(true);
-      var res = await fetch(`${dbUrl}/scenario/${params.scenarioId}/eob`);
-      var data = await res.json();
+      const res = await fetch(`${dbUrl}/scenario/${params.scenarioId}/eob`);
+      const data = await res.json();
       setEobData(data);
     } catch (e) {
       console.error(e);

@@ -6,6 +6,7 @@ using server.Entities;
 using server.Interfaces;
 using Microsoft.AspNetCore.Http.HttpResults;
 using server.Result;
+using Microsoft.AspNetCore.Http;
 
 namespace server.Controllers;
 
@@ -38,7 +39,8 @@ public class ScenarioController : ControllerBase
    [HttpGet("all", Name = "GetAllScenarioSummaries")]
     public async Task<ActionResult<IEnumerable<ScenarioSummaryDto>>> GetAll()
     {
-    
+        // Create session ID (first endpoint fetched currently)
+        HttpContext.Session.SetString("Init", "true");
         var scenarios = await _scenarioService.GetAll();
 
         if (scenarios == null)
@@ -50,7 +52,8 @@ public class ScenarioController : ControllerBase
 
     }
 
-     [HttpGet("{id}/eob", Name = "GetEobForScenarioId")]
+    // Performs the adjudication logic and returns the EoB
+    [HttpGet("{id}/eob", Name = "GetEobForScenarioId")]
     public async Task<ActionResult<AdjudicationResult>> GetEobById(int id)
     {
     

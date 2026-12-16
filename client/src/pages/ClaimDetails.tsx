@@ -7,11 +7,11 @@ function ClaimDetails() {
   useEffect(() => {
     const fetchClaimData = async () => {
       try {
-        var res = await fetch(`${dbUrl}/claim/1`, {
+        const res = await fetch(`${dbUrl}/claim/1`, {
           method: "GET",
         });
         if (res.ok) {
-          var data = await res.json();
+          const data = await res.json();
           setClaimData(data);
         }
       } catch (e) {

@@ -3,15 +3,16 @@ import Card from "../components/Card/Card";
 import {useState, useEffect} from "react";
 import ScenarioSummaryCard from "../components/ScenarioCard/ScenarioSummaryCard";
 import type {ScenarioSummaryDto} from "../types/scenario";
-const dbUrl = import.meta.env.VITE_API_URL;
+
+import {apiFetch} from "../api/apiClient";
 
 function Home() {
-  const [scenarioData, setScenarioData] = useState<[] | null>(null);
+  const [scenarioData, setScenarioData] = useState<ScenarioSummaryDto[] | null>(null);
   useEffect(() => {
     const fetchScenarioData = async () => {
       try {
-        var res = await fetch(`${dbUrl}/scenario/all`);
-        var data = await res.json();
+        const res = await apiFetch("/scenario/all");
+        const data = await res.json();
         setScenarioData(data);
       } catch (e) {
         console.error(e);

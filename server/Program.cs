@@ -22,8 +22,19 @@ builder.Services.AddCors(options =>
     options.AddPolicy(name: "allowDev",
                     policy =>
                     {
-                        policy.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod();
+                        policy.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod().AllowCredentials();
                     });
+});
+
+// Enable session state
+builder.Services.AddDistributedMemoryCache();
+
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(20); // Default
+    options.Cookie.Name = ".ClaimsHub.Session";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
 });
 
 // DI
@@ -54,11 +65,10 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-
 app.UseHttpsRedirection();
 app.UseCors("allowDev");
 app.UseAuthorization();
-
+app.UseSession();
 app.MapControllers();
 
 app.Run();
